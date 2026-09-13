@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oelip ♡ gentle haunted mound archive</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            bg: '#FAF7F5',
+                            card: '#FFFFFF',
+                            lavender: '#E9E4F0',
+                            peach: '#FCECE6',
+                            sage: '#E5EDE7',
+                            butter: '#FBF5DF',
+                            sky: '#E3ECF3',
+                            rose: '#F7E2E6',
+                            text: '#5B5566',
+                            muted: '#8D8799',
+                            dark: '#3F3A4A',
+                            accent: '#A892B3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem'
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(168, 146, 179, 0.12)',
+                        'soft-lg': '0 20px 40px -15px rgba(168, 146, 179, 0.2)',
+                        'inner-soft': 'inset 0 2px 4px 0 rgba(168, 146, 179, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F5;
+            color: #5B5566;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: radial-gradient(#E9E4F0 1.2px, transparent 1.2px), radial-gradient(#FCECE6 1.2px, #FAF7F5 1.2px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .soft-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .soft-float-delayed {
+            animation: float 4s ease-in-out 2s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E0D7E5;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CBBED2;
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-pastel-rose selection:text-pastel-dark flex flex-col justify-between">
+
+    <!-- Top Delicate Navigation -->
+    <header class="sticky top-4 z-40 px-4 sm:px-8 max-w-6xl mx-auto w-full">
+        <nav class="glass-card rounded-3xl sm:rounded-full px-6 py-3.5 shadow-soft flex items-center justify-between transition-all">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-full bg-pastel-lavender flex items-center justify-center text-pastel-dark text-sm font-semibold shadow-inner-soft">
+                    🪓
+                </div>
+                <div>
+                    <span class="font-display font-bold text-pastel-dark text-base tracking-tight">oelip mound</span>
+                    <span class="hidden sm:inline text-xs ml-1.5 px-2.5 py-0.5 rounded-full bg-pastel-sage text-emerald-800 font-medium">haunted pastel era</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-pastel-muted">
+                <a href="#lore" class="hover:text-pastel-dark transition-colors">История заларпа</a>
+                <a href="#wardrobe" class="hover:text-pastel-dark transition-colors">Гардероб могилы</a>
+                <a href="#generator" class="hover:text-pastel-dark transition-colors">Нейм-генератор</a>
+                <a href="#quotes" class="hover:text-pastel-dark transition-colors">Цитатник</a>
+            </div>
+
+            <a href="https://t.me/oelip" target="_blank" rel="noopener noreferrer" 
+               class="flex items-center space-x-2 bg-pastel-lavender hover:bg-pastel-rose text-pastel-dark px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 shadow-sm hover:scale-105 active:scale-95">
+                <i data-lucide="send" class="w-3.5 h-3.5 text-pastel-accent"></i>
+                <span>t.me/oelip</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+        <!-- Hero Section -->
+        <section class="text-center relative pt-6 sm:pt-10">
+            <!-- Decorative Floating Pastel Badges -->
+            <div class="absolute -top-4 left-6 sm:left-16 glass-card px-3.5 py-1.5 rounded-2xl shadow-soft text-xs text-pastel-muted flex items-center space-x-1.5 soft-float">
+                <span>🌲</span>
+                <span>rainbow bridge cozy edition</span>
+            </div>
+            <div class="absolute top-12 right-6 sm:right-20 glass-card px-3.5 py-1.5 rounded-2xl shadow-soft text-xs text-pastel-muted flex items-center space-x-1.5 soft-float-delayed">
+                <span>🎃</span>
+                <span>sematary soul, marshmallow heart</span>
+            </div>
+
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pastel-butter text-amber-800 text-xs font-semibold uppercase tracking-wider mb-6">
+                <span>✦</span>
+                <span>Мемориальный арт-проект о великом заларпе</span>
+                <span>✦</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-display font-bold text-pastel-dark tracking-tight leading-[1.2] max-w-4xl mx-auto">
+                Хроника того, как <span class="relative inline-block text-pastel-accent">@oelip<svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0,8 Q50,0 100,8" fill="none" stroke="#D6C7DE" stroke-width="4" stroke-linecap="round"/></svg></span>
+                заларпил за Haunted Mound
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-pastel-muted max-w-2xl mx-auto leading-relaxed font-normal">
+                История о том, как мрачный витч-хаус, дисторшн 808-х, бензопилы и True Religion встретились с теплым пледом, ромашковым чаем и аккаунтом в телеграме.
+            </p>
+
+            <!-- Status Box / Interactive Hero Widget -->
+            <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm">
+                <div class="glass-card px-4 py-2 rounded-2xl flex items-center space-x-2 shadow-soft">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pastel-rose animate-pulse"></span>
+                    <span class="text-pastel-dark font-medium">Статус:</span>
+                    <span class="text-pastel-muted">Фоткается в кустах на старый айфон</span>
+                </div>
+                <div class="glass-card px-4 py-2 rounded-2xl flex items-center space-x-2 shadow-soft">
+                    <span class="text-pastel-accent font-mono font-medium">100%</span>
+                    <span class="text-pastel-muted">Haunted Cutie Vibe</span>
+                </div>
+            </div>
+
+            <!-- Hero Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#lore" class="px-6 py-3 rounded-full bg-pastel-dark text-white font-medium text-sm shadow-soft-lg hover:bg-opacity-90 transition-all hover:scale-105 active:scale-95 flex items-center space-x-2">
+                    <i data-lucide="book-open" class="w-4 h-4 text-pastel-lavender"></i>
+                    <span>Читать досье заларпа</span>
+                </a>
+                <button onclick="copyTelegram()" id="copyBtn" class="px-6 py-3 rounded-full bg-pastel-rose hover:bg-pastel-peach text-pastel-dark font-medium text-sm transition-all shadow-soft flex items-center space-x-2 active:scale-95">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span id="copyText">Скопировать @oelip</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Section 1: The Larp Lore (Case File) -->
+        <section id="lore" class="space-y-6">
+            <div class="text-center max-w-md mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-display font-bold text-pastel-dark">Анатомия Заларпа</h2>
+                <p class="text-sm text-pastel-muted mt-1">Как развивались события в лесной глуши телеграма</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-lavender/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-peach flex items-center justify-center text-xl mb-5 shadow-inner-soft">
+                            🩸
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-pastel-dark mb-2">Этап 1: Инициация Сематари</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Внезапное осознание, что джинсы True Religion со швами наружу — это не просто одежда, а состояние ранимой души. В плейлисте на репите заиграл «Nevada», но в громкости 20%, чтобы не разбудить котика.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-pastel-peach/50 flex items-center justify-between text-xs text-pastel-muted">
+                        <span>Уровень дисторшна</span>
+                        <span class="font-mono text-pastel-accent">2.4 / 10 (очень мягко)</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-sage/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-sage flex items-center justify-center text-xl mb-5 shadow-inner-soft">
+                            🌲
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-pastel-dark mb-2">Этап 2: Поиск Локации</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Опасный рейд в ближайший городской парк. Найден самый кривой дуб и старый сарайчик. Было сделано 480 фотографий с опущенной головой и полусогнутыми коленями в позе Grave Man.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-pastel-sage/50 flex items-center justify-between text-xs text-pastel-muted">
+                        <span>Атмосфера могильника</span>
+                        <span class="font-mono text-emerald-700">Уютная полянка</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-sky/50 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-sky flex items-center justify-center text-xl mb-5 shadow-inner-soft">
+                            📱
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-pastel-dark mb-2">Этап 3: Захват t.me/oelip</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Публикация контента с фильтрами предельной зернистости, но с нежными подписями. Все признали: это самый тактильный и плюшевый хорроркор-ларп в истории русского телеграма.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-pastel-sky/50 flex items-center justify-between text-xs text-pastel-muted">
+                        <span>Итог операции</span>
+                        <span class="font-mono text-indigo-800">Каноничный заларп</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Soft Haunted Mound Wardrobe / Starter Pack -->
+        <section id="wardrobe" class="glass-card rounded-5xl p-6 sm:p-10 shadow-soft border border-white">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-pastel-accent">Oelip Capsule Collection</span>
+                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-pastel-dark mt-1">Инвентарь Нежного Маунд-Ларпера</h2>
+                </div>
+                <p class="text-sm text-pastel-muted max-w-md">Все предметы сертифицированы на мягкость и готовы к фотосессиям в деревенских пейзажах.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Item 1 -->
+                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-lavender flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="text-3xl mb-3">👖</div>
+                        <h4 class="font-bold text-pastel-dark text-sm">Пастельные True Religion</h4>
+                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
+                            Широкие, плотные, с гигантской белой подковой. Идеально сидят под худи размера XXXL.
+                        </p>
+                    </div>
+                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-pastel-accent bg-white/70 px-2.5 py-1 rounded-full w-fit">
+                        +50 к походке Grave Man
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-rose flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="text-3xl mb-3">🧸</div>
+                        <h4 class="font-bold text-pastel-dark text-sm">Плюшевый Cutter Knife</h4>
+                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
+                            Абсолютно безопасный реквизит из 100% гипоаллергенного хлопка для суровых поз в зеркале.
+                        </p>
+                    </div>
+                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-pastel-dark bg-white/70 px-2.5 py-1 rounded-full w-fit">
+                        +100 к милоте в кружочках
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-butter flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="text-3xl mb-3">👢</div>
+                        <h4 class="font-bold text-pastel-dark text-sm">New Rock со вкусом зефира</h4>
+                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
+                            Тяжеленные тракторные подошвы, но подошва амортизирует, словно наступаешь на пудинг.
+                        </p>
+                    </div>
+                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-amber-800 bg-white/70 px-2.5 py-1 rounded-full w-fit">
+                        Вес: 4.2 кг уюта
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-sage flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="text-3xl mb-3">🪓</div>
+                        <h4 class="font-bold text-pastel-dark text-sm">Игрушечный Chainsaw</h4>
+                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
+                            Издает не грозный рев, а приятную успокаивающую мелодию колокольчиков из шарманки.
+                        </p>
+                    </div>
+                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-emerald-800 bg-white/70 px-2.5 py-1 rounded-full w-fit">
+                        Эко-френдли хоррор
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Nickname Generator & Soundboard -->
+        <section id="generator" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Nickname Generator -->
+            <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft border border-pastel-lavender/50 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-2 text-pastel-dark font-display font-bold text-xl mb-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-pastel-accent"></i>
+                        <span>Генератор Твоего Маунд-Псевдонима</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-pastel-muted mb-6">
+                        Узнай, как бы тебя звали, если бы ты заларпил в составе Haunted Mound вместе с @oelip.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-pastel-muted uppercase tracking-wider mb-1.5">Введи свое мирское имя:</label>
+                            <input type="text" id="userInputName" placeholder="например: Олег, Лиза, оелип..." 
+                                   class="w-full bg-pastel-bg/80 border border-pastel-lavender rounded-2xl px-4 py-3 text-sm text-pastel-dark focus:outline-none focus:ring-2 focus:ring-pastel-accent/40 transition-all placeholder:text-pastel-muted/50">
+                        </div>
+
+                        <button onclick="generateMoundName()" class="w-full py-3 rounded-2xl bg-pastel-lavender hover:bg-pastel-accent hover:text-white text-pastel-dark font-medium text-sm transition-all shadow-sm active:scale-98">
+                            Сгенерировать нежный заларп-ник ✨
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Box -->
+                <div id="resultBox" class="mt-6 p-4 rounded-2xl bg-pastel-peach/40 border border-pastel-peach text-center transition-all">
+                    <span class="text-xs text-pastel-muted block mb-1">Твое альтер-эго в кустах:</span>
+                    <span id="resultText" class="font-display font-bold text-pastel-dark text-lg sm:text-xl">Sematary Pillow Man</span>
+                </div>
+            </div>
+
+            <!-- Soft Distortion Soundboard / Larp-O-Meter -->
+            <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft border border-pastel-rose/50 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-2 text-pastel-dark font-display font-bold text-xl mb-2">
+                        <i data-lucide="sliders" class="w-5 h-5 text-pastel-accent"></i>
+                        <span>Ларпометр Сематари-Вайба</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-pastel-muted mb-4">
+                        Регулируй уровень заларпа: от домашнего котика до истинного повелителя радужного моста.
+                    </p>
+
+                    <div class="my-6 space-y-4">
+                        <div class="flex justify-between text-xs font-semibold text-pastel-muted">
+                            <span>Зефирка</span>
+                            <span id="sliderValue" class="text-pastel-accent font-mono text-sm">75% Заларпа</span>
+                            <span>Sematary Grave Man</span>
+                        </div>
+                        <input type="range" id="larpSlider" min="0" max="100" value="75" oninput="updateLarpLevel(this.value)"
+                               class="w-full h-2.5 bg-pastel-lavender rounded-lg appearance-none cursor-pointer accent-pastel-accent">
+                    </div>
+
+                    <!-- Dynamic Feedback Card -->
+                    <div id="larpFeedback" class="p-4 rounded-2xl bg-pastel-sage/40 border border-pastel-sage text-sm text-pastel-dark">
+                        🌸 <strong class="font-semibold">Текущее состояние oelip:</strong> Надел охотничью кепку RealTree, слушает Screaming Forest на балконе и пьет латте на овсяном.
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-pastel-lavender/40 flex items-center justify-between text-xs text-pastel-muted">
+                    <span>Подтверждено экспертами:</span>
+                    <span class="font-mono text-pastel-dark">t.me/oelip archive</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Pastel Quotes (Deep-fried turned Gentle) -->
+        <section id="quotes" class="space-y-6">
+            <div class="text-center max-w-md mx-auto">
+                <span class="text-xs font-semibold uppercase tracking-wider text-pastel-accent">Переосмысление классики</span>
+                <h2 class="text-2xl sm:text-3xl font-display font-bold text-pastel-dark mt-1">Цитатник Нежного Маунда</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-3xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-butter">
+                    <span class="text-2xl">🧸</span>
+                    <p class="mt-4 text-sm text-pastel-dark font-medium leading-relaxed italic">
+                        «I’m speeding down the highway... но с соблюдением скоростного режима и с пристегнутым ремнем безопасности.»
+                    </p>
+                    <span class="block mt-4 text-xs font-mono text-pastel-muted">— oelip на самокате</span>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-lavender">
+                    <span class="text-2xl">🪓</span>
+                    <p class="mt-4 text-sm text-pastel-dark font-medium leading-relaxed italic">
+                        «Meet me at the slaughter house... мы там устроили чаепитие с безе и включили тихий эмбиент.»
+                    </p>
+                    <span class="block mt-4 text-xs font-mono text-pastel-muted">— Записки из тгк</span>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-rose sm:col-span-2 lg:col-span-1">
+                    <span class="text-2xl">🌲</span>
+                    <p class="mt-4 text-sm text-pastel-dark font-medium leading-relaxed italic">
+                        «Haunted Mound till I'm in the ground... но до этого момента надо еще выспаться и покормить кота.»
+                    </p>
+                    <span class="block mt-4 text-xs font-mono text-pastel-muted">— Философия @oelip</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Telegram Call to Action Banner -->
+        <section class="glass-card rounded-5xl p-8 sm:p-12 text-center relative overflow-hidden shadow-soft-lg border border-white">
+            <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-pastel-rose/40 blur-3xl -z-10"></div>
+            <div class="absolute -left-10 -top-10 w-48 h-48 rounded-full bg-pastel-lavender/40 blur-3xl -z-10"></div>
+
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div class="w-16 h-16 rounded-3xl bg-pastel-lavender mx-auto flex items-center justify-center text-2xl shadow-inner-soft">
+                    💌
+                </div>
+                
+                <h2 class="text-3xl sm:text-4xl font-display font-bold text-pastel-dark tracking-tight">
+                    Следите за новыми заларпами в официальном канале
+                </h2>
+                
+                <p class="text-sm sm:text-base text-pastel-muted leading-relaxed">
+                    Все самые свежие луки, эстетика пригородных лесов, мягкий хорроркор и уютные посты от маунд-первопроходца.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+                    <a href="https://t.me/oelip" target="_blank" rel="noopener noreferrer"
+                       class="px-8 py-3.5 rounded-full bg-pastel-dark text-white font-semibold text-sm shadow-soft-lg hover:bg-pastel-accent transition-all duration-300 hover:scale-105 active:scale-95 flex items-center space-x-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Перейти в t.me/oelip</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Delicate Footer -->
+    <footer class="mt-16 border-t border-pastel-lavender/60 py-8 px-4 sm:px-8 text-center text-xs text-pastel-muted space-y-3">
+        <div class="flex items-center justify-center space-x-2">
+            <span>soft haunted tribute</span>
+            <span>•</span>
+            <span>t.me/oelip</span>
+            <span>•</span>
+            <span>sematary-approved vibe</span>
+        </div>
+        <p class="text-[11px] text-pastel-muted/70">
+            Сделано с любовью к пастельным тонам, большим джинсам и доброй самоиронии. Ни одна плюшевая бензопила не пострадала.
+        </p>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Nickname Generator Logic
+        const prefixes = [
+            'Pastel Grave', 'Lil Chainsaw', 'Ghostly Bunny', 'Cutter Baby', 
+            'Meadow', 'Rainbow Bridge', 'Soft Screaming', 'True Religion', 
+            'Haunted Marshmallow', 'Cozy Affliction', 'Forest Angel'
+        ];
+        
+        const suffixes = [
+            'Man', 'Boy', 'Keeper', 'Lover', 'Soul', 'Graveman', 
+            'Larp God', 'Ghost', 'Stalker', 'Pillow', 'Sprite'
+        ];
+
+        function generateMoundName() {
+            const input = document.getElementById('userInputName').value.trim();
+            const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+            const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+            
+            let finalName = '';
+            if (input) {
+                // Incorporate user input
+                const cleanInput = input.charAt(0).toUpperCase() + input.slice(1);
+                finalName = `${prefix} ${cleanInput} ${suffix}`;
+            } else {
+                finalName = `${prefix} oelip ${suffix}`;
+            }
+
+            const resultBox = document.getElementById('resultBox');
+            const resultText = document.getElementById('resultText');
+
+            // Soft popping animation
+            resultBox.classList.add('scale-95');
+            setTimeout(() => {
+                resultText.innerText = finalName;
+                resultBox.classList.remove('scale-95');
+                resultBox.classList.add('scale-100');
+            }, 150);
+        }
+
+        // Larp-o-meter logic
+        function updateLarpLevel(val) {
+            const sliderValue = document.getElementById('sliderValue');
+            const larpFeedback = document.getElementById('larpFeedback');
+            sliderValue.innerText = val + '% Заларпа';
+
+            if (val < 25) {
+                larpFeedback.innerHTML = `🍼 <strong class="font-semibold">Уровень 1 (Малыш):</strong> Просто надел синие штаны и думает, что он в Висконсине. Пьет теплое какао.`;
+                larpFeedback.className = "p-4 rounded-2xl bg-pastel-sky/40 border border-pastel-sky text-sm text-pastel-dark transition-all";
+            } else if (val < 60) {
+                larpFeedback.innerHTML = `🌿 <strong class="font-semibold">Уровень 2 (Парковый хоррор):</strong> Купил ремень с заклепками, делает селфи на фоне одуванчиков с эффектом шума.`;
+                larpFeedback.className = "p-4 rounded-2xl bg-pastel-sage/40 border border-pastel-sage text-sm text-pastel-dark transition-all";
+            } else if (val < 85) {
+                larpFeedback.innerHTML = `🌸 <strong class="font-semibold">Уровень 3 (Каноничный @oelip):</strong> Надел охотничью кепку RealTree, слушает Screaming Forest на балконе и пьет латте на овсяном.`;
+                larpFeedback.className = "p-4 rounded-2xl bg-pastel-lavender/40 border border-pastel-lavender text-sm text-pastel-dark transition-all";
+            } else {
+                larpFeedback.innerHTML = `🪓 <strong class="font-semibold">Уровень 4 (Абсолютный Grave Angel):</strong> Ушел жить в пастельный сарай, джинсы стоят от грязи, но в душе цветут незабудки.`;
+                larpFeedback.className = "p-4 rounded-2xl bg-pastel-rose/40 border border-pastel-rose text-sm text-pastel-dark transition-all";
+            }
+        }
+
+        // Copy Telegram Link
+        function copyTelegram() {
+            navigator.clipboard.writeText('https://t.me/oelip').then(() => {
+                const copyText = document.getElementById('copyText');
+                const copyBtn = document.getElementById('copyBtn');
+                
+                copyText.innerText = 'Скопировано в буфер! ♡';
+                copyBtn.classList.add('bg-pastel-sage');
+                
+                setTimeout(() => {
+                    copyText.innerText = 'Скопировать @oelip';
+                    copyBtn.classList.remove('bg-pastel-sage');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
