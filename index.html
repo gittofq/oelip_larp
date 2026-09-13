@@ -1,540 +1,1316 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>oelip ♡ gentle haunted mound archive</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        pastel: {
-                            bg: '#FAF7F5',
-                            card: '#FFFFFF',
-                            lavender: '#E9E4F0',
-                            peach: '#FCECE6',
-                            sage: '#E5EDE7',
-                            butter: '#FBF5DF',
-                            sky: '#E3ECF3',
-                            rose: '#F7E2E6',
-                            text: '#5B5566',
-                            muted: '#8D8799',
-                            dark: '#3F3A4A',
-                            accent: '#A892B3'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['Quicksand', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace']
-                    },
-                    borderRadius: {
-                        '4xl': '2rem',
-                        '5xl': '2.5rem'
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 30px -10px rgba(168, 146, 179, 0.12)',
-                        'soft-lg': '0 20px 40px -15px rgba(168, 146, 179, 0.2)',
-                        'inner-soft': 'inset 0 2px 4px 0 rgba(168, 146, 179, 0.06)'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FAF7F5;
-            color: #5B5566;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-image: radial-gradient(#E9E4F0 1.2px, transparent 1.2px), radial-gradient(#FCECE6 1.2px, #FAF7F5 1.2px);
-            background-size: 36px 36px;
-            background-position: 0 0, 18px 18px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oelip ♡ haunted mound larp shrine</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FFF9F5',
+        blush: '#FDE8E9',
+        lav: '#EDE9FE',
+        mint: '#E6F3ED',
+        peach: '#FFF1DE',
+        butter: '#FFF8D6',
+        ink: '#5B5650',
+        muted: '#9A938C',
+        sage: '#A8B5A0',
+        dusty: '#D8B4B8',
+        peri: '#B8C4D8',
+        lilac: '#C9B8D8',
+      },
+      fontFamily: {
+        quick: ['Quicksand','sans-serif'],
+        nunito: ['Nunito','sans-serif'],
+        hand: ['Caveat','cursive'],
+      },
+      boxShadow: {
+        soft: '0 12px 40px rgba(91,86,80,0.10)',
+        softer: '0 8px 24px rgba(91,86,80,0.08)',
+        pop: '0 18px 50px rgba(216,180,184,0.28)',
+      },
+      borderRadius: {
+        '4xl': '2rem',
+        '5xl': '2.8rem',
+      }
+    }
+  }
+}
+</script>
+<style>
+*{ -webkit-tap-highlight-color: transparent; }
+html{ scroll-behavior:smooth; }
+body{
+  background:#FFF9F5;
+  color:#5B5650;
+  font-family:'Nunito',sans-serif;
+  overflow-x:hidden;
+  cursor: default;
+}
+::selection{ background:#FDE8E9; color:#5B5650; }
+::-webkit-scrollbar{ width:12px; }
+::-webkit-scrollbar-track{ background:#FFF9F5; }
+::-webkit-scrollbar-thumb{ background:#E8D5D0; border-radius:99px; border:3px solid #FFF9F5; }
+::-webkit-scrollbar-thumb:hover{ background:#D8B4B8; }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-        }
+/* custom cursor blob */
+#cursor-dot,#cursor-ring{ position:fixed; top:0; left:0; pointer-events:none; z-index:9999; border-radius:50%; }
+#cursor-dot{ width:10px; height:10px; background:#D8B4B8; transform:translate(-50%,-50%); }
+#cursor-ring{ width:38px; height:38px; border:2px solid #E8D5D0; background:rgba(253,232,233,0.35); backdrop-filter:blur(2px); transform:translate(-50%,-50%); transition:width .25s,height .25s,background .25s; }
+@media (max-width:768px){ #cursor-dot,#cursor-ring{ display:none; } }
 
-        .soft-float {
-            animation: float 4s ease-in-out infinite;
-        }
+/* preloader */
+#preloader{ position:fixed; inset:0; background:#FFF9F5; z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; transition:opacity .6s, visibility .6s; }
+#preloader.hide{ opacity:0; visibility:hidden; }
+.ghost-jump{ animation:jump 0.9s ease-in-out infinite; }
+@keyframes jump{ 0%,100%{ transform:translateY(0) rotate(-3deg);} 50%{ transform:translateY(-16px) rotate(3deg);} }
+.loader-bar{ width:180px; height:10px; background:#FDE8E9; border-radius:99px; overflow:hidden; }
+.loader-fill{ height:100%; width:0%; background:linear-gradient(90deg,#D8B4B8,#B8C4D8,#A8B5A0); border-radius:99px; animation:load 1.4s ease forwards; }
+@keyframes load{ to{ width:100%; } }
 
-        .soft-float-delayed {
-            animation: float 4s ease-in-out 2s infinite;
-        }
+/* background canvas */
+#bg-canvas{ position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.9; }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
+.blob-bg{ position:absolute; border-radius:50%; filter:blur(60px); opacity:.55; pointer-events:none; }
 
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF7F5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #E0D7E5;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #CBBED2;
-        }
-    </style>
+.glass{ background:rgba(255,255,255,0.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1.5px solid rgba(255,255,255,0.9); }
+
+.pill{ border-radius:999px; }
+.card-hover{ transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s; }
+.card-hover:hover{ transform:translateY(-8px) rotate(-.5deg); box-shadow:0 18px 50px rgba(216,180,184,0.28); }
+
+/* marquee */
+.marquee-wrap{ overflow:hidden; white-space:nowrap; }
+.marquee-track{ display:inline-flex; gap:0; animation:marquee 22s linear infinite; }
+.marquee-wrap:hover .marquee-track{ animation-play-state:paused; }
+@keyframes marquee{ 0%{ transform:translateX(0);} 100%{ transform:translateX(-50%);} }
+
+/* float anim */
+.floaty{ animation:floaty 5s ease-in-out infinite; }
+.floaty2{ animation:floaty 6.5s ease-in-out infinite reverse; }
+.floaty3{ animation:floaty 4s ease-in-out infinite; }
+@keyframes floaty{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+.wiggle{ animation:wiggle 3s ease-in-out infinite; }
+@keyframes wiggle{ 0%,100%{ transform:rotate(-2deg);} 50%{ transform:rotate(2deg);} }
+.spin-slow{ animation:spin 14s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg);} }
+.blink{ animation:blink 2.8s infinite; }
+@keyframes blink{ 0%,92%,100%{ transform:scaleY(1);} 95%{ transform:scaleY(0.1);} }
+
+/* reveal */
+.reveal{ opacity:0; transform:translateY(36px); transition:all .8s cubic-bezier(.22,1,.36,1); }
+.reveal.visible{ opacity:1; transform:translateY(0); }
+.reveal-left{ opacity:0; transform:translateX(-40px); transition:all .8s cubic-bezier(.22,1,.36,1); }
+.reveal-left.visible{ opacity:1; transform:translateX(0); }
+.reveal-right{ opacity:0; transform:translateX(40px); transition:all .8s cubic-bezier(.22,1,.36,1); }
+.reveal-right.visible{ opacity:1; transform:translateX(0); }
+
+/* tombstone */
+.tomb{ width:100%; aspect-ratio:0.82; border-radius:70px 70px 28px 28px; border:3px solid rgba(255,255,255,.9); box-shadow:0 12px 30px rgba(91,86,80,.12), inset 0 -10px 0 rgba(0,0,0,.04); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:22px 16px 16px; text-align:center; position:relative; overflow:hidden; transition:transform .3s; }
+.tomb:hover{ transform:translateY(-6px) rotate(1deg); }
+.tomb::after{ content:''; position:absolute; bottom:0; left:0; right:0; height:28px; background:rgba(255,255,255,.35); filter:blur(1px); }
+.tomb-cross{ font-size:11px; letter-spacing:3px; opacity:.6; font-weight:800; }
+
+/* chat */
+.chat-bubble{ max-width:78%; padding:12px 16px; border-radius:20px; font-size:14px; line-height:1.5; animation:popIn .4s cubic-bezier(.34,1.56,.64,1); }
+@keyframes popIn{ from{ opacity:0; transform:translateY(10px) scale(.95);} to{ opacity:1; transform:translateY(0) scale(1);} }
+.chat-left{ background:#fff; border:1.5px solid #F3E6E2; border-bottom-left-radius:6px; align-self:flex-start; box-shadow:0 4px 14px rgba(0,0,0,.04); }
+.chat-right{ background:linear-gradient(135deg,#D8B4B8,#C9B8D8); color:#fff; border-bottom-right-radius:6px; align-self:flex-end; }
+.typing{ display:inline-flex; gap:4px; padding:6px 0; }
+.typing span{ width:7px; height:7px; background:#CFC8C2; border-radius:50%; animation:typing 1s infinite; }
+.typing span:nth-child(2){ animation-delay:.15s; } .typing span:nth-child(3){ animation-delay:.3s; }
+@keyframes typing{ 0%,100%{ transform:translateY(0); opacity:.5;} 50%{ transform:translateY(-5px); opacity:1;} }
+
+/* visualizer */
+.viz{ display:flex; align-items:end; gap:4px; height:44px; }
+.viz span{ width:6px; border-radius:99px; background:linear-gradient(to top,#D8B4B8,#B8C4D8); min-height:6px; transition:height .15s; }
+
+/* aura bar */
+.aura{ height:10px; background:#F3ECE8; border-radius:99px; overflow:hidden; }
+.aura-fill{ height:100%; border-radius:99px; background:linear-gradient(90deg,#A8B5A0,#B8C4D8,#D8B4B8,#C9B8D8); width:0; transition:width 1.2s cubic-bezier(.22,1,.36,1); }
+
+/* faq */
+.faq-answer{ max-height:0; overflow:hidden; transition:max-height .45s ease, padding .3s; }
+.faq-item.open .faq-answer{ max-height:280px; }
+.faq-item.open .faq-arrow{ transform:rotate(180deg); }
+.faq-arrow{ transition:transform .3s; }
+
+/* buttons */
+.btn-primary{ background:#5B5650; color:#FFF9F5; transition:all .3s; box-shadow:0 10px 25px rgba(91,86,80,.25); }
+.btn-primary:hover{ background:#4A4641; transform:translateY(-2px); box-shadow:0 14px 30px rgba(91,86,80,.3); }
+.btn-pink{ background:linear-gradient(135deg,#F6C9CE,#D8B4B8); color:#fff; transition:all .3s; box-shadow:0 10px 25px rgba(216,180,184,.4); }
+.btn-pink:hover{ transform:translateY(-2px) scale(1.02); box-shadow:0 14px 32px rgba(216,180,184,.5); }
+.btn-white{ background:#fff; border:1.5px solid #F3E6E2; transition:all .3s; }
+.btn-white:hover{ border-color:#D8B4B8; transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.06); }
+
+.tag{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:6px 12px; border-radius:99px; }
+
+.swatch{ width:42px; height:42px; border-radius:50%; border:3px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.1); cursor:pointer; transition:transform .2s; }
+.swatch.active{ outline:3px solid #5B5650; outline-offset:3px; transform:scale(1.1); }
+.icon-pick{ width:48px; height:48px; border-radius:16px; background:#fff; border:2px solid #F3E6E2; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .2s; }
+.icon-pick.active{ border-color:#5B5650; background:#FFF1DE; transform:scale(1.05); }
+
+.quiz-opt{ transition:all .25s; }
+.quiz-opt:hover{ transform:translateX(6px); border-color:#D8B4B8 !important; background:#FDE8E9 !important; }
+
+.timeline-line{ position:absolute; left:19px; top:10px; bottom:10px; width:4px; background:linear-gradient(to bottom,#D8B4B8,#B8C4D8,#A8B5A0,#E8D5D0); border-radius:99px; opacity:.6; }
+
+#toast-wrap{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:9999; display:flex; flex-direction:column; gap:10px; align-items:center; }
+.toast{ background:#5B5650; color:#FFF9F5; padding:12px 22px; border-radius:99px; font-size:14px; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,.2); animation:toastIn .4s cubic-bezier(.34,1.56,.64,1); display:flex; align-items:center; gap:8px; }
+@keyframes toastIn{ from{ opacity:0; transform:translateY(20px) scale(.9);} to{ opacity:1; transform:translateY(0) scale(1);} }
+.toast.out{ opacity:0; transform:translateY(10px); transition:all .3s; }
+
+.gallery-img{ filter:saturate(.75) brightness(1.05); transition:all .5s; }
+.gallery-card:hover .gallery-img{ filter:saturate(1) brightness(1); transform:scale(1.06); }
+
+.dotted{ background-image:radial-gradient(#E8D5D0 1.5px, transparent 1.5px); background-size:18px 18px; }
+
+.sticker{ position:absolute; font-family:'Caveat',cursive; background:#FFF8D6; border:2px solid #5B5650; border-radius:14px; padding:4px 12px; font-weight:700; transform:rotate(-6deg); box-shadow:3px 3px 0 #5B5650; }
+
+input,textarea{ outline:none; }
+input:focus,textarea:focus{ border-color:#D8B4B8 !important; box-shadow:0 0 0 4px rgba(216,180,184,.18); }
+
+.progress-track{ height:8px; background:#F3ECE8; border-radius:99px; overflow:hidden; }
+.progress-fill{ height:100%; background:linear-gradient(90deg,#D8B4B8,#C9B8D8); border-radius:99px; transition:width .4s; }
+
+#backTop{ transition:all .3s; opacity:0; pointer-events:none; transform:translateY(20px); }
+#backTop.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+</style>
 </head>
-<body class="min-h-screen selection:bg-pastel-rose selection:text-pastel-dark flex flex-col justify-between">
+<body class="antialiased">
 
-    <!-- Top Delicate Navigation -->
-    <header class="sticky top-4 z-40 px-4 sm:px-8 max-w-6xl mx-auto w-full">
-        <nav class="glass-card rounded-3xl sm:rounded-full px-6 py-3.5 shadow-soft flex items-center justify-between transition-all">
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-full bg-pastel-lavender flex items-center justify-center text-pastel-dark text-sm font-semibold shadow-inner-soft">
-                    🪓
-                </div>
-                <div>
-                    <span class="font-display font-bold text-pastel-dark text-base tracking-tight">oelip mound</span>
-                    <span class="hidden sm:inline text-xs ml-1.5 px-2.5 py-0.5 rounded-full bg-pastel-sage text-emerald-800 font-medium">haunted pastel era</span>
-                </div>
-            </div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
 
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-pastel-muted">
-                <a href="#lore" class="hover:text-pastel-dark transition-colors">История заларпа</a>
-                <a href="#wardrobe" class="hover:text-pastel-dark transition-colors">Гардероб могилы</a>
-                <a href="#generator" class="hover:text-pastel-dark transition-colors">Нейм-генератор</a>
-                <a href="#quotes" class="hover:text-pastel-dark transition-colors">Цитатник</a>
-            </div>
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="ghost-jump">
+    <svg width="90" height="90" viewBox="0 0 100 100" fill="none">
+      <path d="M20 85 V50 C20 28 32 12 50 12 C68 12 80 28 80 50 V85 L72 78 L64 85 L56 78 L48 85 L40 78 L32 85 L24 78 Z" fill="#EDE9FE" stroke="#5B5650" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="48" rx="5" ry="7" fill="#5B5650" class="blink"/>
+      <ellipse cx="60" cy="48" rx="5" ry="7" fill="#5B5650" class="blink"/>
+      <ellipse cx="40" cy="62" rx="2.5" ry="3.5" fill="#D8B4B8"/>
+      <ellipse cx="60" cy="62" rx="2.5" ry="3.5" fill="#D8B4B8"/>
+      <path d="M45 60 Q50 63 55 60" stroke="#5B5650" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="font-hand text-3xl font-bold">загружаем haunted mound...</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="text-xs font-bold tracking-widest uppercase text-muted">oelip larp shrine</div>
+</div>
 
-            <a href="https://t.me/oelip" target="_blank" rel="noopener noreferrer" 
-               class="flex items-center space-x-2 bg-pastel-lavender hover:bg-pastel-rose text-pastel-dark px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 shadow-sm hover:scale-105 active:scale-95">
-                <i data-lucide="send" class="w-3.5 h-3.5 text-pastel-accent"></i>
-                <span>t.me/oelip</span>
-            </a>
-        </nav>
-    </header>
+<!-- NAV -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-6xl">
+  <div class="glass rounded-full px-4 sm:px-6 py-3 flex items-center justify-between shadow-softer">
+    <a href="#top" class="flex items-center gap-3">
+      <span class="w-10 h-10 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#FDE8E9,#EDE9FE); border:2px solid #fff; box-shadow:0 4px 12px rgba(216,180,184,.3);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 20V12C6 7 8.5 4 12 4C15.5 4 18 7 18 12V20L16.5 18.5L15 20L13.5 18.5L12 20L10.5 18.5L9 20L7.5 18.5L6 20Z" fill="#fff" stroke="#5B5650" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="11" r="1.2" fill="#5B5650"/><circle cx="14" cy="11" r="1.2" fill="#5B5650"/></svg>
+      </span>
+      <span class="font-black text-lg tracking-tight">oelip <span class="text-dusty">♡</span> <span class="hidden sm:inline font-quick font-semibold text-muted text-sm tracking-widest uppercase">mound</span></span>
+    </a>
+    <div class="hidden lg:flex items-center gap-7 text-sm font-bold text-ink/80">
+      <a href="#about" class="hover:text-ink transition">Кто это</a>
+      <a href="#roster" class="hover:text-ink transition">Mound семья</a>
+      <a href="#playground" class="hover:text-ink transition">Ларп-лаборатория</a>
+      <a href="#music" class="hover:text-ink transition">Музыка</a>
+      <a href="#graveyard" class="hover:text-ink transition">Кладбище</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="#chat" class="hidden sm:inline-flex btn-white pill px-5 py-2.5 text-sm font-extrabold">чат ларпа</a>
+      <a href="https://t.me/oelip" target="_blank" class="btn-primary pill px-5 py-2.5 text-sm font-extrabold inline-flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6L2.7 12.2c-.8.3-.8 1.4.1 1.6l4.7 1.5 1.8 5.6c.3.8 1.3.9 1.8.2l2.6-3.1 4.9 3.6c.6.4 1.5.1 1.7-.6L22.4 5.6c.2-.8-.6-1.3-1.5-1zM8.5 13.1l9.1-6.8c.2-.1.4.1.2.3l-7.5 7.1-.3 3.1-1.5-3.7z"/></svg>
+        t.me/oelip
+      </a>
+    </div>
+  </div>
+</nav>
 
-    <!-- Main Content Container -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+<!-- HERO -->
+<header id="top" class="relative z-10 pt-32 pb-10 px-4 sm:px-6">
+  <div class="blob-bg w-[400px] h-[400px] top-10 -left-20" style="background:#FDE8E9;"></div>
+  <div class="blob-bg w-[350px] h-[350px] top-32 right-0" style="background:#EDE9FE;"></div>
+  <div class="blob-bg w-[250px] h-[250px] top-[500px] left-1/3" style="background:#E6F3ED;"></div>
 
-        <!-- Hero Section -->
-        <section class="text-center relative pt-6 sm:pt-10">
-            <!-- Decorative Floating Pastel Badges -->
-            <div class="absolute -top-4 left-6 sm:left-16 glass-card px-3.5 py-1.5 rounded-2xl shadow-soft text-xs text-pastel-muted flex items-center space-x-1.5 soft-float">
-                <span>🌲</span>
-                <span>rainbow bridge cozy edition</span>
-            </div>
-            <div class="absolute top-12 right-6 sm:right-20 glass-card px-3.5 py-1.5 rounded-2xl shadow-soft text-xs text-pastel-muted flex items-center space-x-1.5 soft-float-delayed">
-                <span>🎃</span>
-                <span>sematary soul, marshmallow heart</span>
-            </div>
-
-            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pastel-butter text-amber-800 text-xs font-semibold uppercase tracking-wider mb-6">
-                <span>✦</span>
-                <span>Мемориальный арт-проект о великом заларпе</span>
-                <span>✦</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-display font-bold text-pastel-dark tracking-tight leading-[1.2] max-w-4xl mx-auto">
-                Хроника того, как <span class="relative inline-block text-pastel-accent">@oelip<svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0,8 Q50,0 100,8" fill="none" stroke="#D6C7DE" stroke-width="4" stroke-linecap="round"/></svg></span>
-                заларпил за Haunted Mound
-            </h1>
-
-            <p class="mt-6 text-base sm:text-lg text-pastel-muted max-w-2xl mx-auto leading-relaxed font-normal">
-                История о том, как мрачный витч-хаус, дисторшн 808-х, бензопилы и True Religion встретились с теплым пледом, ромашковым чаем и аккаунтом в телеграме.
-            </p>
-
-            <!-- Status Box / Interactive Hero Widget -->
-            <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm">
-                <div class="glass-card px-4 py-2 rounded-2xl flex items-center space-x-2 shadow-soft">
-                    <span class="w-2.5 h-2.5 rounded-full bg-pastel-rose animate-pulse"></span>
-                    <span class="text-pastel-dark font-medium">Статус:</span>
-                    <span class="text-pastel-muted">Фоткается в кустах на старый айфон</span>
-                </div>
-                <div class="glass-card px-4 py-2 rounded-2xl flex items-center space-x-2 shadow-soft">
-                    <span class="text-pastel-accent font-mono font-medium">100%</span>
-                    <span class="text-pastel-muted">Haunted Cutie Vibe</span>
-                </div>
-            </div>
-
-            <!-- Hero Action Buttons -->
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a href="#lore" class="px-6 py-3 rounded-full bg-pastel-dark text-white font-medium text-sm shadow-soft-lg hover:bg-opacity-90 transition-all hover:scale-105 active:scale-95 flex items-center space-x-2">
-                    <i data-lucide="book-open" class="w-4 h-4 text-pastel-lavender"></i>
-                    <span>Читать досье заларпа</span>
-                </a>
-                <button onclick="copyTelegram()" id="copyBtn" class="px-6 py-3 rounded-full bg-pastel-rose hover:bg-pastel-peach text-pastel-dark font-medium text-sm transition-all shadow-soft flex items-center space-x-2 active:scale-95">
-                    <i data-lucide="copy" class="w-4 h-4"></i>
-                    <span id="copyText">Скопировать @oelip</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- Section 1: The Larp Lore (Case File) -->
-        <section id="lore" class="space-y-6">
-            <div class="text-center max-w-md mx-auto">
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-pastel-dark">Анатомия Заларпа</h2>
-                <p class="text-sm text-pastel-muted mt-1">Как развивались события в лесной глуши телеграма</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-lavender/50 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-pastel-peach flex items-center justify-center text-xl mb-5 shadow-inner-soft">
-                            🩸
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-pastel-dark mb-2">Этап 1: Инициация Сематари</h3>
-                        <p class="text-sm text-pastel-muted leading-relaxed">
-                            Внезапное осознание, что джинсы True Religion со швами наружу — это не просто одежда, а состояние ранимой души. В плейлисте на репите заиграл «Nevada», но в громкости 20%, чтобы не разбудить котика.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-pastel-peach/50 flex items-center justify-between text-xs text-pastel-muted">
-                        <span>Уровень дисторшна</span>
-                        <span class="font-mono text-pastel-accent">2.4 / 10 (очень мягко)</span>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-sage/50 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-pastel-sage flex items-center justify-center text-xl mb-5 shadow-inner-soft">
-                            🌲
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-pastel-dark mb-2">Этап 2: Поиск Локации</h3>
-                        <p class="text-sm text-pastel-muted leading-relaxed">
-                            Опасный рейд в ближайший городской парк. Найден самый кривой дуб и старый сарайчик. Было сделано 480 фотографий с опущенной головой и полусогнутыми коленями в позе Grave Man.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-pastel-sage/50 flex items-center justify-between text-xs text-pastel-muted">
-                        <span>Атмосфера могильника</span>
-                        <span class="font-mono text-emerald-700">Уютная полянка</span>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-sky/50 flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-pastel-sky flex items-center justify-center text-xl mb-5 shadow-inner-soft">
-                            📱
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-pastel-dark mb-2">Этап 3: Захват t.me/oelip</h3>
-                        <p class="text-sm text-pastel-muted leading-relaxed">
-                            Публикация контента с фильтрами предельной зернистости, но с нежными подписями. Все признали: это самый тактильный и плюшевый хорроркор-ларп в истории русского телеграма.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-pastel-sky/50 flex items-center justify-between text-xs text-pastel-muted">
-                        <span>Итог операции</span>
-                        <span class="font-mono text-indigo-800">Каноничный заларп</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 2: Soft Haunted Mound Wardrobe / Starter Pack -->
-        <section id="wardrobe" class="glass-card rounded-5xl p-6 sm:p-10 shadow-soft border border-white">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-pastel-accent">Oelip Capsule Collection</span>
-                    <h2 class="text-2xl sm:text-3xl font-display font-bold text-pastel-dark mt-1">Инвентарь Нежного Маунд-Ларпера</h2>
-                </div>
-                <p class="text-sm text-pastel-muted max-w-md">Все предметы сертифицированы на мягкость и готовы к фотосессиям в деревенских пейзажах.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- Item 1 -->
-                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-lavender flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-                    <div>
-                        <div class="text-3xl mb-3">👖</div>
-                        <h4 class="font-bold text-pastel-dark text-sm">Пастельные True Religion</h4>
-                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
-                            Широкие, плотные, с гигантской белой подковой. Идеально сидят под худи размера XXXL.
-                        </p>
-                    </div>
-                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-pastel-accent bg-white/70 px-2.5 py-1 rounded-full w-fit">
-                        +50 к походке Grave Man
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-rose flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-                    <div>
-                        <div class="text-3xl mb-3">🧸</div>
-                        <h4 class="font-bold text-pastel-dark text-sm">Плюшевый Cutter Knife</h4>
-                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
-                            Абсолютно безопасный реквизит из 100% гипоаллергенного хлопка для суровых поз в зеркале.
-                        </p>
-                    </div>
-                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-pastel-dark bg-white/70 px-2.5 py-1 rounded-full w-fit">
-                        +100 к милоте в кружочках
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-butter flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-                    <div>
-                        <div class="text-3xl mb-3">👢</div>
-                        <h4 class="font-bold text-pastel-dark text-sm">New Rock со вкусом зефира</h4>
-                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
-                            Тяжеленные тракторные подошвы, но подошва амортизирует, словно наступаешь на пудинг.
-                        </p>
-                    </div>
-                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-amber-800 bg-white/70 px-2.5 py-1 rounded-full w-fit">
-                        Вес: 4.2 кг уюта
-                    </div>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="bg-pastel-bg/80 p-5 rounded-3xl border border-pastel-sage flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
-                    <div>
-                        <div class="text-3xl mb-3">🪓</div>
-                        <h4 class="font-bold text-pastel-dark text-sm">Игрушечный Chainsaw</h4>
-                        <p class="text-xs text-pastel-muted mt-1.5 leading-relaxed">
-                            Издает не грозный рев, а приятную успокаивающую мелодию колокольчиков из шарманки.
-                        </p>
-                    </div>
-                    <div class="mt-4 inline-flex items-center text-[11px] font-medium text-emerald-800 bg-white/70 px-2.5 py-1 rounded-full w-fit">
-                        Эко-френдли хоррор
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 3: Interactive Nickname Generator & Soundboard -->
-        <section id="generator" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Nickname Generator -->
-            <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft border border-pastel-lavender/50 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center space-x-2 text-pastel-dark font-display font-bold text-xl mb-2">
-                        <i data-lucide="sparkles" class="w-5 h-5 text-pastel-accent"></i>
-                        <span>Генератор Твоего Маунд-Псевдонима</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-pastel-muted mb-6">
-                        Узнай, как бы тебя звали, если бы ты заларпил в составе Haunted Mound вместе с @oelip.
-                    </p>
-
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-pastel-muted uppercase tracking-wider mb-1.5">Введи свое мирское имя:</label>
-                            <input type="text" id="userInputName" placeholder="например: Олег, Лиза, оелип..." 
-                                   class="w-full bg-pastel-bg/80 border border-pastel-lavender rounded-2xl px-4 py-3 text-sm text-pastel-dark focus:outline-none focus:ring-2 focus:ring-pastel-accent/40 transition-all placeholder:text-pastel-muted/50">
-                        </div>
-
-                        <button onclick="generateMoundName()" class="w-full py-3 rounded-2xl bg-pastel-lavender hover:bg-pastel-accent hover:text-white text-pastel-dark font-medium text-sm transition-all shadow-sm active:scale-98">
-                            Сгенерировать нежный заларп-ник ✨
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Result Box -->
-                <div id="resultBox" class="mt-6 p-4 rounded-2xl bg-pastel-peach/40 border border-pastel-peach text-center transition-all">
-                    <span class="text-xs text-pastel-muted block mb-1">Твое альтер-эго в кустах:</span>
-                    <span id="resultText" class="font-display font-bold text-pastel-dark text-lg sm:text-xl">Sematary Pillow Man</span>
-                </div>
-            </div>
-
-            <!-- Soft Distortion Soundboard / Larp-O-Meter -->
-            <div class="glass-card p-6 sm:p-8 rounded-4xl shadow-soft border border-pastel-rose/50 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center space-x-2 text-pastel-dark font-display font-bold text-xl mb-2">
-                        <i data-lucide="sliders" class="w-5 h-5 text-pastel-accent"></i>
-                        <span>Ларпометр Сематари-Вайба</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-pastel-muted mb-4">
-                        Регулируй уровень заларпа: от домашнего котика до истинного повелителя радужного моста.
-                    </p>
-
-                    <div class="my-6 space-y-4">
-                        <div class="flex justify-between text-xs font-semibold text-pastel-muted">
-                            <span>Зефирка</span>
-                            <span id="sliderValue" class="text-pastel-accent font-mono text-sm">75% Заларпа</span>
-                            <span>Sematary Grave Man</span>
-                        </div>
-                        <input type="range" id="larpSlider" min="0" max="100" value="75" oninput="updateLarpLevel(this.value)"
-                               class="w-full h-2.5 bg-pastel-lavender rounded-lg appearance-none cursor-pointer accent-pastel-accent">
-                    </div>
-
-                    <!-- Dynamic Feedback Card -->
-                    <div id="larpFeedback" class="p-4 rounded-2xl bg-pastel-sage/40 border border-pastel-sage text-sm text-pastel-dark">
-                        🌸 <strong class="font-semibold">Текущее состояние oelip:</strong> Надел охотничью кепку RealTree, слушает Screaming Forest на балконе и пьет латте на овсяном.
-                    </div>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-pastel-lavender/40 flex items-center justify-between text-xs text-pastel-muted">
-                    <span>Подтверждено экспертами:</span>
-                    <span class="font-mono text-pastel-dark">t.me/oelip archive</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 4: Pastel Quotes (Deep-fried turned Gentle) -->
-        <section id="quotes" class="space-y-6">
-            <div class="text-center max-w-md mx-auto">
-                <span class="text-xs font-semibold uppercase tracking-wider text-pastel-accent">Переосмысление классики</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-pastel-dark mt-1">Цитатник Нежного Маунда</h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="glass-card p-6 rounded-3xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-butter">
-                    <span class="text-2xl">🧸</span>
-                    <p class="mt-4 text-sm text-pastel-dark font-medium leading-relaxed italic">
-                        «I’m speeding down the highway... но с соблюдением скоростного режима и с пристегнутым ремнем безопасности.»
-                    </p>
-                    <span class="block mt-4 text-xs font-mono text-pastel-muted">— oelip на самокате</span>
-                </div>
-
-                <div class="glass-card p-6 rounded-3xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-lavender">
-                    <span class="text-2xl">🪓</span>
-                    <p class="mt-4 text-sm text-pastel-dark font-medium leading-relaxed italic">
-                        «Meet me at the slaughter house... мы там устроили чаепитие с безе и включили тихий эмбиент.»
-                    </p>
-                    <span class="block mt-4 text-xs font-mono text-pastel-muted">— Записки из тгк</span>
-                </div>
-
-                <div class="glass-card p-6 rounded-3xl shadow-soft hover:shadow-soft-lg transition-all border border-pastel-rose sm:col-span-2 lg:col-span-1">
-                    <span class="text-2xl">🌲</span>
-                    <p class="mt-4 text-sm text-pastel-dark font-medium leading-relaxed italic">
-                        «Haunted Mound till I'm in the ground... но до этого момента надо еще выспаться и покормить кота.»
-                    </p>
-                    <span class="block mt-4 text-xs font-mono text-pastel-muted">— Философия @oelip</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 5: Telegram Call to Action Banner -->
-        <section class="glass-card rounded-5xl p-8 sm:p-12 text-center relative overflow-hidden shadow-soft-lg border border-white">
-            <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-pastel-rose/40 blur-3xl -z-10"></div>
-            <div class="absolute -left-10 -top-10 w-48 h-48 rounded-full bg-pastel-lavender/40 blur-3xl -z-10"></div>
-
-            <div class="max-w-2xl mx-auto space-y-6">
-                <div class="w-16 h-16 rounded-3xl bg-pastel-lavender mx-auto flex items-center justify-center text-2xl shadow-inner-soft">
-                    💌
-                </div>
-                
-                <h2 class="text-3xl sm:text-4xl font-display font-bold text-pastel-dark tracking-tight">
-                    Следите за новыми заларпами в официальном канале
-                </h2>
-                
-                <p class="text-sm sm:text-base text-pastel-muted leading-relaxed">
-                    Все самые свежие луки, эстетика пригородных лесов, мягкий хорроркор и уютные посты от маунд-первопроходца.
-                </p>
-
-                <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
-                    <a href="https://t.me/oelip" target="_blank" rel="noopener noreferrer"
-                       class="px-8 py-3.5 rounded-full bg-pastel-dark text-white font-semibold text-sm shadow-soft-lg hover:bg-pastel-accent transition-all duration-300 hover:scale-105 active:scale-95 flex items-center space-x-2">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                        <span>Перейти в t.me/oelip</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Delicate Footer -->
-    <footer class="mt-16 border-t border-pastel-lavender/60 py-8 px-4 sm:px-8 text-center text-xs text-pastel-muted space-y-3">
-        <div class="flex items-center justify-center space-x-2">
-            <span>soft haunted tribute</span>
-            <span>•</span>
-            <span>t.me/oelip</span>
-            <span>•</span>
-            <span>sematary-approved vibe</span>
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 items-center relative">
+    <!-- left -->
+    <div class="reveal-left visible">
+      <div class="inline-flex items-center gap-2 glass pill px-4 py-2 text-xs font-extrabold tracking-widest uppercase shadow-softer mb-6">
+        <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background:#A8B5A0;"></span>
+        official larp shrine • haunted mound
+      </div>
+      <h1 class="font-black leading-[0.95] tracking-tight" style="font-size:clamp(3.2rem,8vw,5.5rem);">
+        ОЕЛИП
+        <span class="block font-hand font-bold" style="font-size:clamp(2rem,5vw,3.4rem); color:#C9A8AD; transform:rotate(-2deg);">главный ларпер маунда</span>
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed text-ink/80 max-w-lg font-medium">
+        Нежный фан-святилище про <b>t.me/oelip</b> — человека, который заларпил за весь <b>Haunted Mound</b> и за самого <b>Sematary</b>. Могилки, туман, трактора и чистая аура.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://t.me/oelip" target="_blank" class="btn-primary pill px-8 py-4 font-extrabold inline-flex items-center gap-2 text-[15px]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6L2.7 12.2c-.8.3-.8 1.4.1 1.6l4.7 1.5 1.8 5.6c.3.8 1.3.9 1.8.2l2.6-3.1 4.9 3.6c.6.4 1.5.1 1.7-.6L22.4 5.6c.2-.8-.6-1.3-1.5-1z"/></svg>
+          Залететь в телегу
+        </a>
+        <button onclick="scrollToId('playground'); generateLarp(true)" class="btn-pink pill px-8 py-4 font-extrabold text-[15px]">Сгенерировать ларп</button>
+      </div>
+      <div class="mt-8 flex items-center gap-6">
+        <div class="flex -space-x-3">
+          <div class="w-11 h-11 rounded-full border-[3px] border-white flex items-center justify-center font-black text-white text-sm shadow-softer" style="background:linear-gradient(135deg,#D8B4B8,#C9B8D8);">S</div>
+          <div class="w-11 h-11 rounded-full border-[3px] border-white flex items-center justify-center font-black text-white text-sm shadow-softer" style="background:linear-gradient(135deg,#B8C4D8,#A8B5A0);">H</div>
+          <div class="w-11 h-11 rounded-full border-[3px] border-white flex items-center justify-center font-black text-white text-sm shadow-softer" style="background:linear-gradient(135deg,#C9B8D8,#B8C4D8);">G</div>
+          <div class="w-11 h-11 rounded-full border-[3px] border-white flex items-center justify-center font-black text-sm shadow-softer bg-white">+∞</div>
         </div>
-        <p class="text-[11px] text-pastel-muted/70">
-            Сделано с любовью к пастельным тонам, большим джинсам и доброй самоиронии. Ни одна плюшевая бензопила не пострадала.
-        </p>
-    </footer>
+        <div class="text-sm font-bold text-muted leading-tight">ларпят вместе с оелипом<br><span class="text-ink">вся haunted mound семья</span></div>
+      </div>
+      <!-- stats -->
+      <div class="mt-8 grid grid-cols-3 gap-3 max-w-md">
+        <div class="glass rounded-3xl p-4 text-center shadow-softer">
+          <div class="font-black text-2xl"><span class="counter" data-target="1337">0</span>+</div>
+          <div class="text-[11px] font-extrabold tracking-widest uppercase text-muted mt-1">ларп-постов</div>
+        </div>
+        <div class="glass rounded-3xl p-4 text-center shadow-softer">
+          <div class="font-black text-2xl"><span class="counter" data-target="100">0</span>%</div>
+          <div class="text-[11px] font-extrabold tracking-widest uppercase text-muted mt-1">аура</div>
+        </div>
+        <div class="glass rounded-3xl p-4 text-center shadow-softer">
+          <div class="font-black text-2xl">24/7</div>
+          <div class="text-[11px] font-extrabold tracking-widest uppercase text-muted mt-1">на маунде</div>
+        </div>
+      </div>
+    </div>
 
-    <!-- Interactive Script -->
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+    <!-- right visual -->
+    <div class="relative reveal-right visible">
+      <div class="sticker top-2 -left-2 z-20 text-lg hidden sm:block">cute but haunted ♡</div>
+      <div class="sticker bottom-8 -right-2 z-20 text-lg hidden sm:block" style="transform:rotate(5deg); background:#EDE9FE;">sematary approved</div>
 
-        // Nickname Generator Logic
-        const prefixes = [
-            'Pastel Grave', 'Lil Chainsaw', 'Ghostly Bunny', 'Cutter Baby', 
-            'Meadow', 'Rainbow Bridge', 'Soft Screaming', 'True Religion', 
-            'Haunted Marshmallow', 'Cozy Affliction', 'Forest Angel'
-        ];
-        
-        const suffixes = [
-            'Man', 'Boy', 'Keeper', 'Lover', 'Soul', 'Graveman', 
-            'Larp God', 'Ghost', 'Stalker', 'Pillow', 'Sprite'
-        ];
+      <div class="glass rounded-5xl p-4 sm:p-6 shadow-soft relative overflow-hidden">
+        <div class="rounded-4xl overflow-hidden relative" style="background:linear-gradient(180deg,#EDE9FE 0%, #FDE8E9 45%, #FFF1DE 70%, #E6F3ED 100%); min-height:460px;">
+          <!-- moon -->
+          <div class="absolute top-6 right-6 w-20 h-20 rounded-full floaty" style="background:radial-gradient(circle at 30% 30%, #FFF8D6, #F9E8B8); box-shadow:0 0 40px rgba(255,248,214,.9); border:3px solid #fff;"></div>
+          <!-- clouds -->
+          <div class="absolute top-10 left-6 flex gap-1 floaty2 opacity-80">
+            <div class="w-16 h-8 bg-white rounded-full"></div><div class="w-12 h-10 bg-white rounded-full -ml-6 -mt-2"></div>
+          </div>
+          <div class="absolute top-24 right-16 flex gap-1 floaty opacity-70 scale-75">
+            <div class="w-16 h-8 bg-white rounded-full"></div><div class="w-12 h-10 bg-white rounded-full -ml-6 -mt-2"></div>
+          </div>
+          <!-- stars -->
+          <div class="absolute top-8 left-1/3 text-white text-xl spin-slow">✦</div>
+          <div class="absolute top-20 left-1/2 text-white/80 text-sm floaty">✦</div>
+          <div class="absolute top-14 left-16 text-white/70">✧</div>
 
-        function generateMoundName() {
-            const input = document.getElementById('userInputName').value.trim();
-            const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-            const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-            
-            let finalName = '';
-            if (input) {
-                // Incorporate user input
-                const cleanInput = input.charAt(0).toUpperCase() + input.slice(1);
-                finalName = `${prefix} ${cleanInput} ${suffix}`;
-            } else {
-                finalName = `${prefix} oelip ${suffix}`;
-            }
+          <!-- hills -->
+          <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 400 160" preserveAspectRatio="none" style="height:200px;">
+            <path d="M0 90 Q100 40 200 80 T400 70 V160 H0 Z" fill="#CBD8C3" opacity=".9"/>
+            <path d="M0 110 Q120 70 220 100 T400 95 V160 H0 Z" fill="#A8B5A0"/>
+            <path d="M0 135 Q150 105 280 125 T400 120 V160 H0 Z" fill="#93A58B"/>
+          </svg>
 
-            const resultBox = document.getElementById('resultBox');
-            const resultText = document.getElementById('resultText');
+          <!-- tombstones -->
+          <div class="absolute bottom-[86px] left-0 right-0 flex items-end justify-center gap-4 sm:gap-6 px-6">
+            <div class="floaty3 text-center">
+              <div class="mx-auto w-[78px] sm:w-[92px] rounded-t-full rounded-b-2xl bg-white border-[3px] border-white shadow-softer pt-3 pb-2" style="box-shadow:0 10px 20px rgba(0,0,0,.08); background:linear-gradient(180deg,#fff,#EDE9FE);">
+                <div class="text-[10px] font-black tracking-widest text-ink/50">RIP</div>
+                <div class="font-hand text-lg font-bold leading-none mt-1">hackle</div>
+                <div class="text-[10px] mt-1">✝</div>
+              </div>
+              <div class="w-[100px] h-[10px] bg-black/10 rounded-full mx-auto mt-1 blur-[2px]"></div>
+            </div>
+            <div class="floaty text-center -mt-6">
+              <div class="mx-auto w-[104px] sm:w-[122px] rounded-t-full rounded-b-2xl border-[3px] border-white shadow-pop pt-4 pb-3 relative" style="background:linear-gradient(180deg,#fff,#FDE8E9);">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-black tracking-widest uppercase pill px-3 py-1 text-white" style="background:#5B5650;">legend</div>
+                <div class="text-[10px] font-black tracking-widest text-ink/50">† RIP †</div>
+                <div class="font-black text-lg leading-tight mt-1">OELIP</div>
+                <div class="font-hand text-base leading-none text-[#C9A8AD]">larp god</div>
+                <div class="mt-2 flex justify-center gap-1 text-xs"><span>♡</span><span>♡</span><span>♡</span></div>
+              </div>
+              <div class="w-[130px] h-[12px] bg-black/10 rounded-full mx-auto mt-1 blur-[2px]"></div>
+            </div>
+            <div class="floaty2 text-center">
+              <div class="mx-auto w-[78px] sm:w-[92px] rounded-t-full rounded-b-2xl bg-white border-[3px] border-white shadow-softer pt-3 pb-2" style="background:linear-gradient(180deg,#fff,#FFF8D6);">
+                <div class="text-[10px] font-black tracking-widest text-ink/50">RIP</div>
+                <div class="font-hand text-lg font-bold leading-none mt-1">sematary</div>
+                <div class="text-[10px] mt-1">☾</div>
+              </div>
+              <div class="w-[100px] h-[10px] bg-black/10 rounded-full mx-auto mt-1 blur-[2px]"></div>
+            </div>
+          </div>
 
-            // Soft popping animation
-            resultBox.classList.add('scale-95');
-            setTimeout(() => {
-                resultText.innerText = finalName;
-                resultBox.classList.remove('scale-95');
-                resultBox.classList.add('scale-100');
-            }, 150);
-        }
+          <!-- ghost -->
+          <div class="absolute bottom-[190px] left-[12%] floaty">
+            <svg width="52" height="52" viewBox="0 0 100 100"><path d="M20 85 V50 C20 28 32 12 50 12 C68 12 80 28 80 50 V85 L72 78 L64 85 L56 78 L48 85 L40 78 L32 85 L24 78 Z" fill="white" stroke="#E8D5D0" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="48" r="5" fill="#5B5650"/><circle cx="60" cy="48" r="5" fill="#5B5650"/><ellipse cx="40" cy="60" rx="3" ry="4" fill="#F6C9CE"/><ellipse cx="60" cy="60" rx="3" ry="4" fill="#F6C9CE"/></svg>
+          </div>
+          <div class="absolute bottom-[210px] right-[14%] floaty2 scale-75">
+            <svg width="52" height="52" viewBox="0 0 100 100"><path d="M20 85 V50 C20 28 32 12 50 12 C68 12 80 28 80 50 V85 L72 78 L64 85 L56 78 L48 85 L40 78 L32 85 L24 78 Z" fill="white" stroke="#B8C4D8" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="48" r="5" fill="#5B5650"/><circle cx="60" cy="48" r="5" fill="#5B5650"/><path d="M42 60 Q50 66 58 60" stroke="#5B5650" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          </div>
 
-        // Larp-o-meter logic
-        function updateLarpLevel(val) {
-            const sliderValue = document.getElementById('sliderValue');
-            const larpFeedback = document.getElementById('larpFeedback');
-            sliderValue.innerText = val + '% Заларпа';
+          <!-- bottom info bar -->
+          <div class="absolute bottom-3 left-3 right-3 glass rounded-3xl px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full flex items-center justify-center text-white font-black" style="background:#5B5650;">♫</span>
+              <div class="leading-tight"><div class="text-sm font-extrabold">haunted mound radio</div><div class="text-xs text-muted font-bold">now larppin: sematary type beat</div></div>
+            </div>
+            <button onclick="scrollToId('music')" class="w-11 h-11 rounded-full btn-pink flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
 
-            if (val < 25) {
-                larpFeedback.innerHTML = `🍼 <strong class="font-semibold">Уровень 1 (Малыш):</strong> Просто надел синие штаны и думает, что он в Висконсине. Пьет теплое какао.`;
-                larpFeedback.className = "p-4 rounded-2xl bg-pastel-sky/40 border border-pastel-sky text-sm text-pastel-dark transition-all";
-            } else if (val < 60) {
-                larpFeedback.innerHTML = `🌿 <strong class="font-semibold">Уровень 2 (Парковый хоррор):</strong> Купил ремень с заклепками, делает селфи на фоне одуванчиков с эффектом шума.`;
-                larpFeedback.className = "p-4 rounded-2xl bg-pastel-sage/40 border border-pastel-sage text-sm text-pastel-dark transition-all";
-            } else if (val < 85) {
-                larpFeedback.innerHTML = `🌸 <strong class="font-semibold">Уровень 3 (Каноничный @oelip):</strong> Надел охотничью кепку RealTree, слушает Screaming Forest на балконе и пьет латте на овсяном.`;
-                larpFeedback.className = "p-4 rounded-2xl bg-pastel-lavender/40 border border-pastel-lavender text-sm text-pastel-dark transition-all";
-            } else {
-                larpFeedback.innerHTML = `🪓 <strong class="font-semibold">Уровень 4 (Абсолютный Grave Angel):</strong> Ушел жить в пастельный сарай, джинсы стоят от грязи, но в душе цветут незабудки.`;
-                larpFeedback.className = "p-4 rounded-2xl bg-pastel-rose/40 border border-pastel-rose text-sm text-pastel-dark transition-all";
-            }
-        }
+      <!-- mini cards floating -->
+      <div class="absolute -left-4 sm:-left-8 top-1/2 -translate-y-1/2 glass rounded-3xl p-3 shadow-soft floaty hidden sm:block w-[150px] text-center">
+        <div class="text-2xl">⛪</div>
+        <div class="font-hand text-xl font-bold leading-none mt-1">goneville</div>
+        <div class="text-[11px] font-bold text-muted">choppa on me</div>
+      </div>
+      <div class="absolute -right-3 sm:-right-6 bottom-24 glass rounded-3xl p-3 shadow-soft floaty2 hidden sm:block w-[150px] text-center">
+        <div class="text-2xl">🌾</div>
+        <div class="font-hand text-xl font-bold leading-none mt-1">tractor boy</div>
+        <div class="text-[11px] font-bold text-muted">haunted farm</div>
+      </div>
+    </div>
+  </div>
+</header>
 
-        // Copy Telegram Link
-        function copyTelegram() {
-            navigator.clipboard.writeText('https://t.me/oelip').then(() => {
-                const copyText = document.getElementById('copyText');
-                const copyBtn = document.getElementById('copyBtn');
-                
-                copyText.innerText = 'Скопировано в буфер! ♡';
-                copyBtn.classList.add('bg-pastel-sage');
-                
-                setTimeout(() => {
-                    copyText.innerText = 'Скопировать @oelip';
-                    copyBtn.classList.remove('bg-pastel-sage');
-                }, 2000);
-            });
-        }
-    </script>
+<!-- MARQUEE -->
+<div class="relative z-10 my-8">
+  <div class="marquee-wrap py-4 -rotate-1" style="background:#5B5650; color:#FFF9F5;">
+    <div class="marquee-track font-black tracking-widest uppercase text-sm">
+      <span class="px-4">HAUNTED MOUND ✦ SEMATARY ✦ HACKLE ✦ GONEVILLE ✦ BUCKSHOT ✦ OELIP ✦ LARP FOREVER ✦ HAUNTED MOUND ✦ SEMATARY ✦ HACKLE ✦ GONEVILLE ✦ BUCKSHOT ✦ OELIP ✦ LARP FOREVER ✦&nbsp;</span>
+      <span class="px-4">HAUNTED MOUND ✦ SEMATARY ✦ HACKLE ✦ GONEVILLE ✦ BUCKSHOT ✦ OELIP ✦ LARP FOREVER ✦ HAUNTED MOUND ✦ SEMATARY ✦ HACKLE ✦ GONEVILLE ✦ BUCKSHOT ✦ OELIP ✦ LARP FOREVER ✦&nbsp;</span>
+    </div>
+  </div>
+  <div class="marquee-wrap py-3 rotate-1 -mt-2" style="background:#FDE8E9; color:#8A7E78; border-top:2px solid #fff; border-bottom:2px solid #fff;">
+    <div class="marquee-track font-hand text-xl font-bold" style="animation-direction:reverse; animation-duration:28s;">
+      <span class="px-4">милый ларп ♡ нежные могилки ♡ туман и трактора ♡ sematary type shit ♡ милый ларп ♡ нежные могилки ♡ туман и трактора ♡ sematary type shit ♡&nbsp;</span>
+      <span class="px-4">милый ларп ♡ нежные могилки ♡ туман и трактора ♡ sematary type shit ♡ милый ларп ♡ нежные могилки ♡ туман и трактора ♡ sematary type shit ♡&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="relative z-10 px-4 sm:px-6 py-14">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="tag inline-block" style="background:#EDE9FE; color:#7A7390;">✦ кто такой oelip?</div>
+      <h2 class="font-black text-4xl sm:text-5xl mt-4 tracking-tight">Ларпер, которого<br>заслужил <span class="font-hand font-bold text-[#C9A8AD] text-5xl sm:text-6xl">маунд</span></h2>
+      <p class="mt-4 text-ink/70 font-medium">Ларп — это когда ты не просто слушаешь Haunted Mound. Ты <i>живёшь</i> в нём. Оелип живёт там на постоянной основе.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mt-10">
+      <div class="glass rounded-4xl p-7 shadow-softer card-hover reveal">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5" style="background:#FDE8E9;">👻</div>
+        <h3 class="font-black text-xl">Что такое ларп?</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-ink/70 font-medium">Live Action Role Play. Оелип отыгрывает жителя Haunted Mound: постит как Sematary, мыслит как Hackle, страдает красиво как Goneville. Полное погружение с 9 утра и до скрипа ворот кладбища.</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="tag" style="background:#FFF1DE;">#larp</span><span class="tag" style="background:#E6F3ED;">#aura</span>
+        </div>
+      </div>
+      <div class="rounded-4xl p-7 shadow-soft card-hover reveal text-white relative overflow-hidden" style="background:linear-gradient(135deg,#5B5650,#7A736C); transition-delay:.1s;">
+        <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full opacity-20" style="background:#FDE8E9; filter:blur(10px);"></div>
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5 bg-white/15">🪦</div>
+        <h3 class="font-black text-xl">Почему Haunted Mound?</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-white/80 font-medium">Потому что это не просто музыка. Это бензопилы, вороны, разбитые Chevy, туман над полем и Sematary, орущий про могилы. Оелип услышал это раз — и остался навсегда.</p>
+        <div class="mt-4 aura"><div class="aura-fill" data-w="98%"></div></div>
+        <div class="mt-2 text-xs font-bold text-white/70 tracking-widest uppercase">larp-совместимость 98%</div>
+      </div>
+      <div class="glass rounded-4xl p-7 shadow-softer card-hover reveal" style="transition-delay:.2s;">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5" style="background:#EDE9FE;">💌</div>
+        <h3 class="font-black text-xl">Что в телеге?</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-ink/70 font-medium">В <b>t.me/oelip</b> — ежедневный ларп-контент: скрины снов про маунд, пастельные эдиты Sematary, войс-кирпичи в 3 ночи и опросы «кто сегодня choppa, а кто tractor».</p>
+        <button onclick="copyTg()" class="mt-4 btn-white pill px-5 py-2.5 text-sm font-extrabold w-full">скопировать @oelip</button>
+      </div>
+    </div>
+
+    <!-- quote -->
+    <div class="mt-6 rounded-5xl p-8 sm:p-12 text-center relative overflow-hidden reveal dotted" style="background:linear-gradient(135deg,#FFF1DE,#FDE8E9 50%, #EDE9FE); border:2px solid #fff; box-shadow:0 12px 40px rgba(91,86,80,.10);">
+      <div class="font-hand text-3xl sm:text-5xl font-bold leading-tight">«я не слушаю haunted mound.<br>я и есть haunted mound»</div>
+      <div class="mt-4 inline-flex items-center gap-2 pill bg-white px-5 py-2 text-sm font-extrabold shadow-softer">— oelip, 3:33 ночи, кладбище</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROSTER -->
+<section id="roster" class="relative z-10 px-4 sm:px-6 py-14">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+      <div>
+        <div class="tag inline-block" style="background:#E6F3ED; color:#6B7E68;">✦ mound семья</div>
+        <h2 class="font-black text-4xl sm:text-5xl mt-3 tracking-tight">За кого ларпит оелип</h2>
+      </div>
+      <p class="text-ink/60 font-medium max-w-sm text-[15px]">Каждый участник — отдельный вайб. Оелип умеет переключаться между ними быстрее, чем скрипит калитка.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+      <!-- Sematary -->
+      <div class="bg-white rounded-4xl p-6 shadow-softer card-hover reveal border-2 border-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-2" style="background:linear-gradient(90deg,#D8B4B8,#5B5650);"></div>
+        <div class="flex items-start justify-between">
+          <div class="w-16 h-16 rounded-3xl flex items-center justify-center font-black text-2xl text-white" style="background:linear-gradient(135deg,#5B5650,#9A938C);">S</div>
+          <span class="tag" style="background:#5B5650; color:#fff;">★ главный</span>
+        </div>
+        <h3 class="font-black text-2xl mt-4">Sematary</h3>
+        <div class="text-xs font-extrabold tracking-widest uppercase text-muted">haunted mound reaper • screamin demon</div>
+        <p class="mt-3 text-[14px] text-ink/70 font-medium leading-relaxed">Кричащий демон с бензопилой. Graveyard rap, перевернутые кресты и Chevy Tahoe. Оелип ларпит его чаще всего — с надрывом и любовью.</p>
+        <div class="mt-4 aura"><div class="aura-fill" data-w="100%"></div></div>
+        <div class="mt-2 flex justify-between text-xs font-extrabold"><span class="text-muted tracking-widest uppercase">ларп-уровень</span><span>MAX</span></div>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="tag" style="background:#FDE8E9;">#screaming</span><span class="tag" style="background:#EDE9FE;">#trucks</span><span class="tag" style="background:#FFF1DE;">#graveyard</span></div>
+      </div>
+      <!-- Hackle -->
+      <div class="bg-white rounded-4xl p-6 shadow-softer card-hover reveal border-2 border-white relative overflow-hidden" style="transition-delay:.08s;">
+        <div class="absolute top-0 left-0 right-0 h-2" style="background:linear-gradient(90deg,#B8C4D8,#A8B5A0);"></div>
+        <div class="flex items-start justify-between">
+          <div class="w-16 h-16 rounded-3xl flex items-center justify-center font-black text-2xl text-white" style="background:linear-gradient(135deg,#B8C4D8,#7A8BA8);">H</div>
+          <span class="tag" style="background:#EDE9FE; color:#7A7390;">umbrella boy</span>
+        </div>
+        <h3 class="font-black text-2xl mt-4">Hackle</h3>
+        <div class="text-xs font-extrabold tracking-widest uppercase text-muted">keeper of the mound • sad ghoul</div>
+        <p class="mt-3 text-[14px] text-ink/70 font-medium leading-relaxed">Грустный гуль с зонтиком. Самый нежный участник маунда. Оелип включает режим Hackle, когда идёт дождь и хочется писать стихи на могилах.</p>
+        <div class="mt-4 aura"><div class="aura-fill" data-w="87%"></div></div>
+        <div class="mt-2 flex justify-between text-xs font-extrabold"><span class="text-muted tracking-widest uppercase">ларп-уровень</span><span>87%</span></div>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="tag" style="background:#EDE9FE;">#rain</span><span class="tag" style="background:#E6F3ED;">#sad</span><span class="tag" style="background:#FFF8D6;">#umbrella</span></div>
+      </div>
+      <!-- Goneville -->
+      <div class="bg-white rounded-4xl p-6 shadow-softer card-hover reveal border-2 border-white relative overflow-hidden" style="transition-delay:.16s;">
+        <div class="absolute top-0 left-0 right-0 h-2" style="background:linear-gradient(90deg,#A8B5A0,#E8D5D0);"></div>
+        <div class="flex items-start justify-between">
+          <div class="w-16 h-16 rounded-3xl flex items-center justify-center font-black text-2xl text-white" style="background:linear-gradient(135deg,#A8B5A0,#7A8B73);">G</div>
+          <span class="tag" style="background:#E6F3ED; color:#6B7E68;">choppa time</span>
+        </div>
+        <h3 class="font-black text-2xl mt-4">Gonerville</h3>
+        <div class="text-xs font-extrabold tracking-widest uppercase text-muted">buckshot buddy • swamp king</div>
+        <p class="mt-3 text-[14px] text-ink/70 font-medium leading-relaxed">Король болота и дробовиков. Кричит, смеётся, снова кричит. Оелип ларпит Goneville, когда нужно разбудить всё кладбище одним войсом.</p>
+        <div class="mt-4 aura"><div class="aura-fill" data-w="92%"></div></div>
+        <div class="mt-2 flex justify-between text-xs font-extrabold"><span class="text-muted tracking-widest uppercase">ларп-уровень</span><span>92%</span></div>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="tag" style="background:#E6F3ED;">#swamp</span><span class="tag" style="background:#FFF1DE;">#choppa</span><span class="tag" style="background:#FDE8E9;">#yeehaw</span></div>
+      </div>
+      <!-- Buckshot -->
+      <div class="bg-white rounded-4xl p-6 shadow-softer card-hover reveal border-2 border-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-2" style="background:linear-gradient(90deg,#E8D5D0,#C9B8D8);"></div>
+        <div class="flex items-start justify-between">
+          <div class="w-16 h-16 rounded-3xl flex items-center justify-center font-black text-2xl text-white" style="background:linear-gradient(135deg,#C9B8D8,#9A8BB0);">B</div>
+          <span class="tag" style="background:#FFF1DE; color:#9A8B6B;">farm horror</span>
+        </div>
+        <h3 class="font-black text-2xl mt-4">Buckshot</h3>
+        <div class="text-xs font-extrabold tracking-widest uppercase text-muted">tractor demon • field ghost</div>
+        <p class="mt-3 text-[14px] text-ink/70 font-medium leading-relaxed">Тракторный демон полей. Пыль, сено, ржавые ворота. Режим Buckshot у оелипа включается на даче и в электричках.</p>
+        <div class="mt-4 aura"><div class="aura-fill" data-w="78%"></div></div>
+        <div class="mt-2 flex justify-between text-xs font-extrabold"><span class="text-muted tracking-widest uppercase">ларп-уровень</span><span>78%</span></div>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="tag" style="background:#FFF8D6;">#tractor</span><span class="tag" style="background:#E6F3ED;">#field</span></div>
+      </div>
+      <!-- OELIP special -->
+      <div class="rounded-4xl p-[3px] shadow-pop card-hover reveal sm:col-span-2" style="background:linear-gradient(135deg,#D8B4B8,#B8C4D8,#A8B5A0,#E8D5D0); transition-delay:.08s;">
+        <div class="bg-white rounded-4xl p-6 sm:p-8 h-full flex flex-col sm:flex-row gap-6 items-start">
+          <div class="w-20 h-20 shrink-0 rounded-[1.6rem] flex items-center justify-center font-black text-3xl text-white floaty" style="background:linear-gradient(135deg,#D8B4B8,#C9B8D8,#5B5650); box-shadow:0 10px 25px rgba(216,180,184,.4);">O</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-black text-2xl sm:text-3xl">oelip</h3>
+              <span class="tag text-white" style="background:linear-gradient(90deg,#D8B4B8,#C9B8D8);">✦ larp god ✦</span>
+              <span class="tag" style="background:#E6F3ED; color:#6B7E68;">● online на маунде</span>
+            </div>
+            <div class="text-xs font-extrabold tracking-widest uppercase text-muted mt-1">t.me/oelip • larper of haunted mound & sematary</div>
+            <p class="mt-3 text-[15px] text-ink/70 font-medium leading-relaxed">Собирательный образ всего маунда в одном человеке. Утром — Sematary, днём — Hackle, вечером — Goneville, ночью — все сразу. Постит так, будто у него вместо клавиатуры — надгробие с подсветкой.</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <a href="https://t.me/oelip" target="_blank" class="btn-primary pill px-6 py-3 text-sm font-extrabold">подписаться на ларп</a>
+              <button onclick="generateLarp(true); scrollToId('playground')" class="btn-white pill px-6 py-3 text-sm font-extrabold">читать его мысли ↓</button>
+            </div>
+          </div>
+          <div class="hidden sm:block text-center shrink-0 glass rounded-3xl p-4">
+            <div class="font-black text-3xl">∞</div>
+            <div class="text-[10px] font-extrabold tracking-widest uppercase text-muted">ларп<br>уровень</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- timeline -->
+    <div class="mt-10 grid lg:grid-cols-2 gap-6">
+      <div class="glass rounded-5xl p-7 sm:p-9 shadow-softer reveal relative overflow-hidden">
+        <h3 class="font-black text-2xl mb-6">Лор маунда • таймлайн</h3>
+        <div class="relative pl-12 space-y-7">
+          <div class="timeline-line"></div>
+          <div class="relative"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-white border-2 border-blush flex items-center justify-center font-black text-sm shadow-softer">19</span><div class="font-extrabold">2019 — рождение Haunted Mound</div><div class="text-sm text-ink/60 font-medium mt-1">Sematary и Hackle копают первую могилу звучания. Мир ещё не готов.</div></div>
+          <div class="relative"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-white border-2 border-lav flex items-center justify-center font-black text-sm shadow-softer">21</span><div class="font-extrabold">2021 — Rainbow Bridge эра</div><div class="text-sm text-ink/60 font-medium mt-1">Маунд гремит. Трактора, могилы, скримы. Эстетика horror-trap захватывает интернет.</div></div>
+          <div class="relative"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full text-white flex items-center justify-center font-black text-sm shadow-pop" style="background:#5B5650;">O</span><div class="font-extrabold">2023 — oelip заходит в ларп <span class="tag ml-2" style="background:#FDE8E9;">легенда</span></div><div class="text-sm text-ink/60 font-medium mt-1">Создаёт t.me/oelip. Первые посты: «я на маунде, тут туман и хорошо». Подписчики чувствуют ауру.</div></div>
+          <div class="relative"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full bg-white border-2 border-mint flex items-center justify-center font-black text-sm shadow-softer">24</span><div class="font-extrabold">2024 — пик ларпа</div><div class="text-sm text-ink/60 font-medium mt-1">Оелип ларпит 24/7. Его цитируют как Sematary. Вороны начинают узнавать его в лицо.</div></div>
+          <div class="relative"><span class="absolute -left-12 top-0 w-10 h-10 rounded-full text-white flex items-center justify-center font-black text-sm" style="background:linear-gradient(135deg,#D8B4B8,#B8C4D8);">♡</span><div class="font-extrabold">2026 — этот шрайн</div><div class="text-sm text-ink/60 font-medium mt-1">Ты сейчас здесь. Значит, ларп работает. Добро пожаловать на маунд, путник.</div></div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-5">
+        <div class="rounded-5xl p-7 shadow-softer reveal overflow-hidden relative" style="background:#5B5650; color:#FFF9F5;">
+          <div class="font-hand text-2xl opacity-70">словарь ларпера</div>
+          <h3 class="font-black text-2xl mt-1">Говори как oelip</h3>
+          <div class="mt-5 space-y-3 text-[14px] font-medium">
+            <div class="bg-white/10 rounded-2xl p-4 flex justify-between gap-3"><span><b>заларпить</b> — полностью вжиться в роль, постичь маунд</span><span class="opacity-50">v.</span></div>
+            <div class="bg-white/10 rounded-2xl p-4 flex justify-between gap-3"><span><b>маунд</b> — священная земля Haunted Mound, дом</span><span class="opacity-50">n.</span></div>
+            <div class="bg-white/10 rounded-2xl p-4 flex justify-between gap-3"><span><b>choppa / tractor</b> — два агрегатных состояния души</span><span class="opacity-50">n.</span></div>
+            <div class="bg-white/10 rounded-2xl p-4 flex justify-between gap-3"><span><b>аура +1000</b> — мера ларп-успеха, растёт от могил</span><span class="opacity-50">m.</span></div>
+          </div>
+        </div>
+        <div class="glass rounded-5xl p-7 shadow-softer reveal grid grid-cols-2 gap-4 text-center">
+          <div class="bg-white rounded-3xl p-5"><div class="text-3xl font-black">666</div><div class="text-xs font-extrabold tracking-widest uppercase text-muted mt-1">ворон на связи</div></div>
+          <div class="bg-white rounded-3xl p-5"><div class="text-3xl font-black">13</div><div class="text-xs font-extrabold tracking-widest uppercase text-muted mt-1">могил украшено</div></div>
+          <div class="bg-white rounded-3xl p-5"><div class="text-3xl font-black">3:33</div><div class="text-xs font-extrabold tracking-widest uppercase text-muted mt-1">пик ларп-активности</div></div>
+          <div class="rounded-3xl p-5 text-white" style="background:linear-gradient(135deg,#D8B4B8,#C9B8D8);"><div class="text-3xl font-black">♡</div><div class="text-xs font-extrabold tracking-widest uppercase mt-1 opacity-90">вайб: нежный хоррор</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYGROUND -->
+<section id="playground" class="relative z-10 px-4 sm:px-6 py-14">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center reveal">
+      <div class="tag inline-block" style="background:#FFF1DE; color:#9A8B6B;">✦ интерактив ✦</div>
+      <h2 class="font-black text-4xl sm:text-5xl mt-3 tracking-tight">Ларп-лаборатория</h2>
+      <p class="text-ink/60 font-medium mt-2">Три способа самому заларпить. Осторожно: вызывает туман в голове.</p>
+    </div>
+
+    <div class="flex justify-center mt-6 reveal">
+      <div class="glass pill p-1.5 flex gap-1 shadow-softer text-sm font-extrabold overflow-x-auto max-w-full">
+        <button data-tab="gen" class="tab-btn pill px-5 sm:px-7 py-2.5 whitespace-nowrap transition" style="background:#5B5650; color:#fff;">Генератор ларпа</button>
+        <button data-tab="quiz" class="tab-btn pill px-5 sm:px-7 py-2.5 whitespace-nowrap transition text-ink/60">Кто ты с маунда?</button>
+        <button data-tab="phone" class="tab-btn pill px-5 sm:px-7 py-2.5 whitespace-nowrap transition text-ink/60">Переписка</button>
+      </div>
+    </div>
+
+    <!-- GENERATOR -->
+    <div id="tab-gen" class="tab-panel mt-6 grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-3 rounded-5xl p-7 sm:p-10 shadow-soft relative overflow-hidden reveal" style="background:linear-gradient(135deg,#fff 0%, #FDE8E9 60%, #EDE9FE 100%); border:2px solid #fff;">
+        <div class="flex items-center justify-between">
+          <div class="tag" style="background:#5B5650; color:#fff;">● live из головы oelip</div>
+          <div class="text-xs font-bold text-muted">нажми кнопку ↓</div>
+        </div>
+        <div class="mt-6 min-h-[150px] flex items-center">
+          <p id="larp-output" class="font-hand text-3xl sm:text-4xl font-bold leading-tight">нажми «ларпануть» и получишь священный текст с маунда...</p>
+        </div>
+        <div class="mt-4 flex items-center gap-2 text-sm font-bold text-muted">
+          <span id="larp-mood" class="tag" style="background:#fff;">настроение: туманное</span>
+          <span id="larp-author" class="tag" style="background:#fff;">автор: ???</span>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button onclick="generateLarp(true)" class="btn-primary pill px-8 py-3.5 font-extrabold inline-flex items-center gap-2">🎲 Ларпануть
+            <span id="larp-count" class="ml-1 text-xs bg-white/20 rounded-full px-2.5 py-1">0</span>
+          </button>
+          <button onclick="copyLarp()" class="btn-white pill px-6 py-3.5 font-extrabold">скопировать</button>
+          <button onclick="likeLarp(this)" class="btn-white pill px-6 py-3.5 font-extrabold">♡ <span id="larp-likes">128</span></button>
+        </div>
+        <div class="mt-6">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-muted mb-2">история ларпов</div>
+          <div id="larp-history" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+      <div class="lg:col-span-2 flex flex-col gap-5">
+        <div class="glass rounded-4xl p-6 shadow-softer reveal">
+          <h4 class="font-black text-lg">Настрой вайб</h4>
+          <p class="text-sm text-ink/60 font-medium">Выбери, в чьём стиле ларпануть:</p>
+          <div class="mt-4 grid grid-cols-2 gap-2 text-sm font-extrabold">
+            <button onclick="setLarpMode('mix',this)" class="larp-mode btn-primary pill px-4 py-3">✦ Микс маунда</button>
+            <button onclick="setLarpMode('sematary',this)" class="larp-mode btn-white pill px-4 py-3">Sematary</button>
+            <button onclick="setLarpMode('hackle',this)" class="larp-mode btn-white pill px-4 py-3">Hackle</button>
+            <button onclick="setLarpMode('goneville',this)" class="larp-mode btn-white pill px-4 py-3">Goneville</button>
+          </div>
+          <div class="mt-4 bg-white rounded-2xl p-4 text-sm font-medium text-ink/70">
+            <b>Совет от oelip:</b> лучший ларп рождается в 3:33 ночи под шум дождя и гул трактора за окном.
+          </div>
+        </div>
+        <div class="rounded-4xl p-6 shadow-softer reveal text-white" style="background:linear-gradient(135deg,#A8B5A0,#7A8B73);">
+          <h4 class="font-black text-lg">Ларп дня ♡</h4>
+          <p class="font-hand text-2xl mt-2 leading-snug">«полил цветы на могиле, послушал rainbow bridge, погладил ворону. день удался»</p>
+          <div class="mt-3 text-xs font-bold opacity-80 tracking-widest uppercase">— oelip • 2.4k ♡ • 666 репостов</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="tab-quiz" class="tab-panel mt-6 hidden">
+      <div class="max-w-3xl mx-auto rounded-5xl bg-white shadow-soft p-7 sm:p-10 border-2 border-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-2.5" style="background:linear-gradient(90deg,#D8B4B8,#B8C4D8,#A8B5A0);"></div>
+        <div id="quiz-start">
+          <div class="text-center">
+            <div class="w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-4xl floaty" style="background:linear-gradient(135deg,#FDE8E9,#EDE9FE);">🔮</div>
+            <h3 class="font-black text-3xl mt-4">Кто ты с Haunted Mound?</h3>
+            <p class="text-ink/60 font-medium mt-2">5 нежных вопросов определят твою маунд-сущность.<br>Отвечай честно, вороны всё видят.</p>
+            <button onclick="startQuiz()" class="btn-pink pill px-10 py-4 font-extrabold mt-6">Начать тест ♡</button>
+          </div>
+        </div>
+        <div id="quiz-play" class="hidden">
+          <div class="flex items-center justify-between text-sm font-extrabold">
+            <span id="quiz-step-label" class="text-muted tracking-widest uppercase text-xs">вопрос 1/5</span>
+            <span id="quiz-score-label" class="tag" style="background:#FDE8E9;">аура растёт...</span>
+          </div>
+          <div class="progress-track mt-3"><div id="quiz-progress" class="progress-fill" style="width:20%;"></div></div>
+          <h3 id="quiz-q" class="font-black text-2xl sm:text-3xl mt-6"></h3>
+          <div id="quiz-opts" class="mt-5 grid gap-3"></div>
+        </div>
+        <div id="quiz-result" class="hidden text-center">
+          <div id="quiz-emoji" class="text-6xl"></div>
+          <div class="tag mt-4 inline-block" style="background:#EDE9FE; color:#7A7390;">твой результат</div>
+          <h3 id="quiz-title" class="font-black text-4xl mt-2"></h3>
+          <p id="quiz-desc" class="mt-3 text-ink/70 font-medium max-w-md mx-auto"></p>
+          <div id="quiz-stats" class="mt-5 grid grid-cols-3 gap-3 max-w-md mx-auto"></div>
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <button onclick="startQuiz()" class="btn-white pill px-6 py-3 font-extrabold">пройти заново</button>
+            <a href="https://t.me/oelip" target="_blank" class="btn-primary pill px-6 py-3 font-extrabold">рассказать oelip</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHONE CHAT -->
+    <div id="tab-phone" class="tab-panel mt-6 hidden">
+      <div class="grid lg:grid-cols-2 gap-6 items-start max-w-5xl mx-auto">
+        <div class="mx-auto w-full max-w-[380px] rounded-[2.5rem] p-3 shadow-pop" style="background:#5B5650;">
+          <div class="rounded-[2rem] overflow-hidden bg-[#FFF9F5]">
+            <div class="px-5 pt-4 pb-3 flex items-center gap-3 text-white" style="background:linear-gradient(135deg,#7A736C,#5B5650);">
+              <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center font-black text-xl" style="color:#5B5650;">O</div>
+              <div class="flex-1"><div class="font-extrabold text-[15px]">oelip ♡ mound</div><div class="text-xs opacity-80 font-bold" id="chat-status">online • ларпит...</div></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-green-300 animate-pulse"></div>
+            </div>
+            <div id="chat-box" class="p-4 flex flex-col gap-2.5 h-[380px] overflow-y-auto dotted"></div>
+            <div class="p-3 bg-white border-t border-[#F3E6E2] flex gap-2">
+              <input id="chat-input" type="text" placeholder="написать oelip..." class="flex-1 bg-[#FFF9F5] border-2 border-[#F3E6E2] rounded-full px-4 py-2.5 text-sm font-bold">
+              <button onclick="sendChat()" class="w-11 h-11 rounded-full btn-pink flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="glass rounded-4xl p-7 shadow-softer">
+            <h4 class="font-black text-xl">Живая переписка с маундом</h4>
+            <p class="text-sm text-ink/60 font-medium mt-1">Это симуляция, но oelip отвечает почти так же. Попробуй написать «sematary», «ларп», «привет» или «choppa».</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button onclick="quickChat('привет оелип!')" class="btn-white pill px-4 py-2 text-sm font-extrabold">привет оелип!</button>
+              <button onclick="quickChat('что слушаешь?')" class="btn-white pill px-4 py-2 text-sm font-extrabold">что слушаешь?</button>
+              <button onclick="quickChat('sematary топ?')" class="btn-white pill px-4 py-2 text-sm font-extrabold">sematary топ?</button>
+              <button onclick="quickChat('го на кладбище')" class="btn-white pill px-4 py-2 text-sm font-extrabold">го на кладбище</button>
+            </div>
+            <button onclick="resetChat()" class="mt-4 text-xs font-extrabold tracking-widest uppercase text-muted hover:text-ink">↻ перезапустить диалог</button>
+          </div>
+          <div class="rounded-4xl p-6 text-white shadow-softer" style="background:linear-gradient(135deg,#C9B8D8,#8E7FA8);">
+            <div class="font-hand text-2xl">в настоящем t.me/oelip ещё лучше — там войсы, кружки и ночной ларп</div>
+            <a href="https://t.me/oelip" target="_blank" class="mt-3 inline-flex items-center gap-2 bg-white pill px-6 py-3 font-extrabold text-sm" style="color:#5B5650;">открыть настоящую телегу →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="relative z-10 px-4 sm:px-6 py-14">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-6 items-stretch">
+    <div class="rounded-5xl p-7 sm:p-9 shadow-soft reveal relative overflow-hidden text-white" style="background:linear-gradient(150deg,#4A4641,#5B5650 50%, #7A6E7E);">
+      <div class="blob-bg w-64 h-64 -top-10 -right-10" style="background:#D8B4B8; opacity:.25;"></div>
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-400 animate-pulse"></span>
+        <span class="text-xs font-extrabold tracking-widest uppercase opacity-80">generative haunted radio • synth</span>
+      </div>
+      <h2 class="font-black text-3xl sm:text-4xl mt-3">Маунд-плеер<br><span class="font-hand font-bold opacity-80" style="font-size:2rem;">слушать туман</span></h2>
+
+      <div class="mt-6 bg-white/10 backdrop-blur rounded-3xl p-5 border border-white/15">
+        <div class="flex items-center gap-4">
+          <div id="disc" class="w-20 h-20 rounded-full shrink-0 relative flex items-center justify-center" style="background:conic-gradient(#D8B4B8,#B8C4D8,#A8B5A0,#FFF8D6,#D8B4B8); box-shadow:0 8px 24px rgba(0,0,0,.3);">
+            <div class="w-8 h-8 rounded-full bg-[#4A4641] border-4 border-white/80"></div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div id="track-title" class="font-extrabold truncate">Sematary — Haunted Mound Reapers</div>
+            <div id="track-artist" class="text-sm opacity-70 font-bold">larp mix • pastel horror</div>
+            <div class="viz mt-2" id="viz"></div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex justify-between text-xs font-bold opacity-70 mb-1.5"><span id="time-cur">0:00</span><span id="time-all">3:33</span></div>
+          <div class="h-2.5 bg-white/15 rounded-full overflow-hidden cursor-pointer" onclick="seekTrack(event)"><div id="track-bar" class="h-full rounded-full" style="width:0%; background:linear-gradient(90deg,#F6C9CE,#C9B8D8); transition:width .3s;"></div></div>
+        </div>
+        <div class="mt-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <button onclick="prevTrack()" class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6 6h2v12H6zM20 6l-10 6 10 6z"/></svg></button>
+            <button id="play-btn" onclick="togglePlay()" class="w-14 h-14 rounded-full flex items-center justify-center transition hover:scale-105" style="background:linear-gradient(135deg,#F6C9CE,#C9B8D8); box-shadow:0 8px 20px rgba(246,201,206,.4);">
+              <svg id="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button onclick="nextTrack()" class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M16 6h2v12h-2zM4 6l10 6L4 18z"/></svg></button>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold opacity-80">громкость <input id="vol" type="range" min="0" max="100" value="60" class="w-20 accent-pink-300"></div>
+        </div>
+      </div>
+      <p class="mt-4 text-xs opacity-60 font-medium">* генеративный эмбиент на Web Audio: колокола, туман и бас с маунда. Звук синтезируется прямо в браузере ♡</p>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <div class="glass rounded-4xl p-6 shadow-softer reveal">
+        <h4 class="font-black text-lg mb-4">Плейлист маунда</h4>
+        <div id="playlist" class="space-y-2"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4 reveal">
+        <div class="rounded-3xl overflow-hidden relative gallery-card group cursor-pointer h-44" onclick="toast('♡ этот вайб одобрен oelip')">
+          <img src="https://images.unsplash.com/photo-1509558567730-6c838437b06b?auto=format&fit=crop&w=600&q=80" class="gallery-img w-full h-full object-cover" alt="cemetery">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(91,86,80,.55), transparent);"></div>
+          <div class="absolute bottom-3 left-4 text-white font-extrabold text-sm">туман 3:33</div>
+        </div>
+        <div class="rounded-3xl overflow-hidden relative gallery-card group cursor-pointer h-44" onclick="toast('трактор завёлся ♡')">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" class="gallery-img w-full h-full object-cover" alt="field">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(91,86,80,.55), transparent);"></div>
+          <div class="absolute bottom-3 left-4 text-white font-extrabold text-sm">поле маунда</div>
+        </div>
+        <div class="rounded-3xl overflow-hidden relative gallery-card group cursor-pointer h-44" onclick="toast('ворона передаёт привет')">
+          <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=600&q=80" class="gallery-img w-full h-full object-cover" alt="crow">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(91,86,80,.55), transparent);"></div>
+          <div class="absolute bottom-3 left-4 text-white font-extrabold text-sm">страж маунда</div>
+        </div>
+        <div class="rounded-3xl overflow-hidden relative gallery-card group cursor-pointer h-44" onclick="toast('дождь + hackle = ♡')">
+          <img src="https://images.unsplash.com/photo-1428592953211-077101b2021b?auto=format&fit=crop&w=600&q=80" class="gallery-img w-full h-full object-cover" alt="rain">
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(91,86,80,.55), transparent);"></div>
+          <div class="absolute bottom-3 left-4 text-white font-extrabold text-sm">дождь hackle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAVEYARD BUILDER -->
+<section id="graveyard" class="relative z-10 px-4 sm:px-6 py-14">
+  <div class="max-w-6xl mx-auto rounded-5xl p-7 sm:p-10 shadow-soft reveal relative overflow-hidden" style="background:linear-gradient(180deg,#EDE9FE,#FDE8E9 40%, #E6F3ED 100%); border:2px solid #fff;">
+    <div class="text-center max-w-xl mx-auto">
+      <div class="tag inline-block bg-white">✦ конструктор могилок ✦</div>
+      <h2 class="font-black text-4xl sm:text-5xl mt-3 tracking-tight">Построй своё<br><span class="font-hand text-[#8E7FA8]">нежное кладбище</span></h2>
+      <p class="text-ink/60 font-medium mt-2">Придумай надгробие и добавь его на общий маунд. Самые милые могилки попадают в телегу oelip.</p>
+    </div>
+
+    <div class="mt-8 grid lg:grid-cols-3 gap-6">
+      <div class="bg-white/80 backdrop-blur rounded-4xl p-6 shadow-softer">
+        <label class="text-xs font-extrabold tracking-widest uppercase text-muted">имя на камне</label>
+        <input id="tomb-name" maxlength="14" value="oelip" class="mt-2 w-full bg-white border-2 border-[#F3E6E2] rounded-2xl px-4 py-3 font-extrabold">
+        <label class="text-xs font-extrabold tracking-widest uppercase text-muted mt-4 block">эпитафия</label>
+        <input id="tomb-epitaph" maxlength="28" value="larp forever ♡" class="mt-2 w-full bg-white border-2 border-[#F3E6E2] rounded-2xl px-4 py-3 font-bold text-sm">
+        <label class="text-xs font-extrabold tracking-widest uppercase text-muted mt-4 block">цвет камня</label>
+        <div class="mt-2 flex gap-3">
+          <div class="swatch active" data-c1="#FFFFFF" data-c2="#FDE8E9" style="background:#FDE8E9;" onclick="pickColor(this)"></div>
+          <div class="swatch" data-c1="#FFFFFF" data-c2="#EDE9FE" style="background:#EDE9FE;" onclick="pickColor(this)"></div>
+          <div class="swatch" data-c1="#FFFFFF" data-c2="#E6F3ED" style="background:#E6F3ED;" onclick="pickColor(this)"></div>
+          <div class="swatch" data-c1="#FFFFFF" data-c2="#FFF8D6" style="background:#FFF8D6;" onclick="pickColor(this)"></div>
+          <div class="swatch" data-c1="#E8D5D0" data-c2="#9A938C" style="background:#9A938C;" onclick="pickColor(this)"></div>
+        </div>
+        <label class="text-xs font-extrabold tracking-widest uppercase text-muted mt-4 block">символ</label>
+        <div class="mt-2 flex gap-2">
+          <div class="icon-pick active text-xl" data-icon="♡" onclick="pickIcon(this)">♡</div>
+          <div class="icon-pick text-xl" data-icon="✝" onclick="pickIcon(this)">✝</div>
+          <div class="icon-pick text-xl" data-icon="☾" onclick="pickIcon(this)">☾</div>
+          <div class="icon-pick text-xl" data-icon="✦" onclick="pickIcon(this)">✦</div>
+          <div class="icon-pick text-xl" data-icon="⛧" onclick="pickIcon(this)">⛧</div>
+        </div>
+        <button onclick="addTomb()" class="btn-primary pill w-full py-3.5 font-extrabold mt-6">поставить надгробие 🪦</button>
+      </div>
+
+      <div class="flex flex-col items-center justify-center">
+        <div class="text-xs font-extrabold tracking-widest uppercase text-muted mb-3">превью</div>
+        <div class="w-[210px]">
+          <div id="tomb-preview" class="tomb" style="background:linear-gradient(180deg,#FFFFFF,#FDE8E9);">
+            <div class="tomb-cross">† RIP †</div>
+            <div id="tomb-prev-name" class="font-black text-xl mt-2">OELIP</div>
+            <div id="tomb-prev-epi" class="font-hand text-lg text-ink/60">larp forever ♡</div>
+            <div id="tomb-prev-icon" class="mt-2 text-2xl">♡</div>
+            <div class="text-[10px] font-bold text-ink/40 mt-1">est. 2026 • mound</div>
+          </div>
+          <div class="w-[170px] h-[12px] bg-black/10 rounded-full mx-auto mt-2 blur-[3px]"></div>
+        </div>
+      </div>
+
+      <div class="bg-white/60 backdrop-blur rounded-4xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-black">Общий маунд</h4>
+          <span id="tomb-total" class="tag bg-white">3 могилки</span>
+        </div>
+        <div id="tomb-grid" class="grid grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="relative z-10 px-4 sm:px-6 py-14">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center reveal">
+      <div class="tag inline-block" style="background:#EDE9FE; color:#7A7390;">вопросы с кладбища</div>
+      <h2 class="font-black text-4xl mt-3">FAQ ларпа</h2>
+    </div>
+    <div class="mt-8 space-y-3">
+      <div class="faq-item bg-white rounded-3xl shadow-softer overflow-hidden reveal">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 font-extrabold text-left">Это официальный сайт oelip?<span class="faq-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background:#FDE8E9;">↓</span></button>
+        <div class="faq-answer px-5 sm:px-6"><p class="pb-6 text-ink/60 font-medium text-[15px]">Это нежный фан-шрайн, сделанный с любовью к ларпу. Официальный и единственный канон — это t.me/oelip. Всё остальное — туман.</p></div>
+      </div>
+      <div class="faq-item bg-white rounded-3xl shadow-softer overflow-hidden reveal">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 font-extrabold text-left">Как начать ларпить за Haunted Mound?<span class="faq-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background:#EDE9FE;">↓</span></button>
+        <div class="faq-answer px-5 sm:px-6"><p class="pb-6 text-ink/60 font-medium text-[15px]">Шаг 1: включи Sematary — Rainbow Bridge 2. Шаг 2: выйди в туман. Шаг 3: подпишись на t.me/oelip и повторяй за мастером. Через неделю вороны начнут тебя узнавать.</p></div>
+      </div>
+      <div class="faq-item bg-white rounded-3xl shadow-softer overflow-hidden reveal">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 font-extrabold text-left">Sematary, Hackle или Goneville — кто лучше?<span class="faq-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background:#EDE9FE;">↓</span></button>
+        <div class="faq-answer px-5 sm:px-6"><p class="pb-6 text-ink/60 font-medium text-[15px]">Запрещённый вопрос на маунде. Правильный ответ: все сразу + oelip. Пройди тест выше, чтобы узнать, кто ты сегодня.</p></div>
+      </div>
+      <div class="faq-item bg-white rounded-3xl shadow-softer overflow-hidden reveal">
+        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 font-extrabold text-left">Почему всё такое пастельное, если это хоррор?<span class="faq-arrow w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background:#EDE9FE;">↓</span></button>
+        <div class="faq-answer px-5 sm:px-6"><p class="pb-6 text-ink/60 font-medium text-[15px]">Потому что настоящий хоррор — нежный. Могилки в цветах, туман розовый на рассвете, а Sematary кричит — потому что любит. Oelip это понял первым.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="chat" class="relative z-10 px-4 sm:px-6 pb-16">
+  <div class="max-w-6xl mx-auto rounded-5xl p-8 sm:p-14 text-center relative overflow-hidden shadow-pop reveal" style="background:linear-gradient(135deg,#5B5650 0%, #7A6E7E 55%, #C9B8D8 100%);">
+    <div class="absolute top-6 left-8 text-white/20 text-5xl floaty">✦</div>
+    <div class="absolute bottom-8 right-10 text-white/20 text-4xl floaty2">♡</div>
+    <div class="absolute -bottom-16 -left-16 w-64 h-64 rounded-full opacity-20" style="background:#FDE8E9; filter:blur(30px);"></div>
+    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur pill px-5 py-2 text-xs font-extrabold tracking-widest uppercase text-white">последний шанс заларпить сегодня</div>
+    <h2 class="font-black text-white mt-5 tracking-tight" style="font-size:clamp(2.2rem,5vw,3.8rem); line-height:1;">Заходи на маунд.<br><span class="font-hand font-bold" style="color:#FFF8D6;">там тебя уже ждут</span></h2>
+    <p class="text-white/70 font-medium mt-4 max-w-md mx-auto">Подпишись на t.me/oelip — стань частью самого нежного ларп-комьюнити по Haunted Mound и Sematary.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="https://t.me/oelip" target="_blank" class="pill px-10 py-4 font-black inline-flex items-center gap-2 bg-white transition hover:scale-105" style="color:#5B5650; box-shadow:0 14px 30px rgba(0,0,0,.25);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6L2.7 12.2c-.8.3-.8 1.4.1 1.6l4.7 1.5 1.8 5.6c.3.8 1.3.9 1.8.2l2.6-3.1 4.9 3.6c.6.4 1.5.1 1.7-.6L22.4 5.6c.2-.8-.6-1.3-1.5-1z"/></svg>
+        t.me/oelip — подписаться
+      </a>
+      <button onclick="copyTg()" class="pill px-8 py-4 font-extrabold text-white border-2 border-white/40 hover:bg-white/10 transition">скопировать ссылку</button>
+    </div>
+    <div class="mt-6 text-white/50 text-xs font-bold tracking-widest uppercase">haunted mound forever • sematary • hackle • goneville • oelip</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative z-10 px-4 sm:px-6 pb-10">
+  <div class="max-w-6xl mx-auto glass rounded-4xl px-6 sm:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-softer">
+    <div class="flex items-center gap-3">
+      <span class="w-10 h-10 rounded-full flex items-center justify-center font-black text-white" style="background:#5B5650;">O</span>
+      <div class="leading-tight"><div class="font-black">oelip ♡ mound shrine</div><div class="text-xs text-muted font-bold">fan-made with love • не аффилировано с Haunted Mound</div></div>
+    </div>
+    <div class="flex items-center gap-2 text-sm font-bold">
+      <a href="#about" class="pill px-4 py-2 hover:bg-white transition">о ларпе</a>
+      <a href="#music" class="pill px-4 py-2 hover:bg-white transition">музыка</a>
+      <a href="https://t.me/oelip" target="_blank" class="pill px-4 py-2 hover:bg-white transition">telegram →</a>
+    </div>
+  </div>
+  <div class="text-center mt-5 text-xs font-bold text-muted tracking-widest uppercase">made on haunted mound • 3:33 am • туман, вороны, пастель</div>
+</footer>
+
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 z-50 w-13 h-13 p-4 rounded-full shadow-pop btn-pink font-black">↑</button>
+<div id="toast-wrap"></div>
+
+<script>
+/* ---------- helpers ---------- */
+function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function toast(msg){
+  const w = document.getElementById('toast-wrap');
+  const t = document.createElement('div');
+  t.className='toast'; t.innerHTML = msg;
+  w.appendChild(t);
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(),350); }, 2400);
+}
+function copyTg(){
+  navigator.clipboard.writeText('https://t.me/oelip').then(()=>toast('ссылка t.me/oelip скопирована ♡')).catch(()=>toast('t.me/oelip ♡'));
+}
+
+/* ---------- preloader ---------- */
+window.addEventListener('load', ()=>{
+  setTimeout(()=> document.getElementById('preloader').classList.add('hide'), 1500);
+});
+setTimeout(()=> document.getElementById('preloader').classList.add('hide'), 3500);
+
+/* ---------- custom cursor ---------- */
+const dot=document.getElementById('cursor-dot'), ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+(function loop(){ rx+=(mx-rx)*0.16; ry+=(my-ry)*0.16; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button,.swatch,.icon-pick,.gallery-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ ring.style.width='56px'; ring.style.height='56px'; ring.style.background='rgba(216,180,184,.35)'; });
+  el.addEventListener('mouseleave',()=>{ ring.style.width='38px'; ring.style.height='38px'; ring.style.background='rgba(253,232,233,0.35)'; });
+});
+
+/* ---------- bg canvas particles ---------- */
+const cv=document.getElementById('bg-canvas'), ctx=cv.getContext('2d');
+let parts=[];
+function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+resize(); window.addEventListener('resize',resize);
+const cols=['#F6C9CE','#C9B8D8','#B8C4D8','#CBD8C3','#F9E8B8'];
+for(let i=0;i<45;i++) parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*7,c:cols[i%cols.length],s:.2+Math.random()*.6,o:.25+Math.random()*.35,ph:Math.random()*6.28});
+(function draw(t){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.y-=p.s; p.x+=Math.sin(t/2000+p.ph)*.3;
+    if(p.y<-20){ p.y=cv.height+20; p.x=Math.random()*cv.width; }
+    ctx.globalAlpha=p.o; ctx.fillStyle=p.c;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28); ctx.fill();
+    if(p.r>6){ ctx.globalAlpha=p.o*.5; ctx.font='10px sans-serif'; ctx.fillText('✦',p.x-4,p.y-12); }
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(draw);
+})(0);
+
+/* ---------- reveal on scroll ---------- */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible');
+  e.target.querySelectorAll('.aura-fill').forEach(f=>f.style.width=f.dataset.w);
+  if(e.target.classList.contains('aura-fill')) e.target.style.width=e.target.dataset.w;
+}}),{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+document.querySelectorAll('.aura-fill').forEach(el=>obs.observe(el));
+
+/* ---------- counters ---------- */
+const cObs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ const el=e.target, target=+el.dataset.target; let cur=0; const step=target/60;
+    const iv=setInterval(()=>{ cur+=step; if(cur>=target){cur=target;clearInterval(iv);} el.textContent=Math.floor(cur); },25); cObs.unobserve(el); }
+}),{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>cObs.observe(el));
+
+/* ---------- back to top ---------- */
+window.addEventListener('scroll',()=>{ document.getElementById('backTop').classList.toggle('show', scrollY>700); });
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>{ x.style.background='transparent'; x.classList.remove('text-white'); x.style.color='rgba(91,86,80,.6)'; });
+  b.style.background='#5B5650'; b.style.color='#fff';
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
+  document.getElementById('tab-'+b.dataset.tab).classList.remove('hidden');
+  if(b.dataset.tab==='phone' && !chatStarted) startChatScript();
+}));
+
+/* ---------- LARP GENERATOR ---------- */
+let larpMode='mix', larpN=0;
+const LARPS={
+  sematary:[
+    "HAUNTED MOUND!! проснулся в гробу, а там тепло и пахнет цветами. скриманул от счастья ♡",
+    "завёл трактор, врубил rainbow bridge на полную. вороны подпевают. choppa? нет — обнимашки",
+    "перевернутый крест над кроватью светится пастельно-розовым. значит, Sematary доволен мной",
+    "пошёл на кладбище за вдохновением, вернулся с букетом и новым треком в голове. screaming but cute",
+    "мой Chevy не заводится, зато сердце заводится с пол-оборота, когда вижу туман над маундом"],
+  hackle:[
+    "дождь за окном... раскрыл зонтик и пошёл поливать могилки. грущу красиво, как Hackle ♡",
+    "написал стих на запотевшем стекле склепа: «туман, ты мой единственный друг»",
+    "сижу под зонтом, слушаю капли. каждая капля — это маленькое «прости» от маунда",
+    "сегодня не кричу. сегодня шепчу. тихо-тихо: haunted mound forever...",
+    "оставил печеньки у чужой могилы. Hackle бы одобрил. доброта — тоже ларп"],
+  goneville:[
+    "YEEHAW!! выехал на болото, распугал лягушек, обнял трактор. Goneville mode: ON",
+    "CHOPPA?! нет, сегодня у меня лейка. поливаю поле маунда, чтобы выросла хорошая аура",
+    "смеюсь так громко, что надгробия вибрируют в такт. соседи-скелеты не жалуются",
+    "поймал огромную тыкву на болоте. назову её Buckshot Jr. будем ларпить вместе",
+    "зарядил дробовик... лепестками роз. теперь болото пахнет весной ♡"],
+  mix:[
+    "проснулся на haunted mound, выпил дождевой воды из лепестка, включил sematary на разбитом iphone ♡",
+    "oelip checklist: туман ✓ вороны ✓ трактор гудит ✓ аура +1000 ✓ можно ларпить",
+    "мне приснилось, что Hackle учит меня держать зонт, а Sematary — кричать нежно. лучший сон",
+    "не читер, не сникер — я ларпер с haunted mound. за мной прилетели вороны, но они милые",
+    "украсил могилку наклейками и гирляндой. теперь это самая пастельная могила маунда",
+    "3:33 ночи. идеальное время, чтобы написать в t.me/oelip: «я на маунде, тут хорошо»",
+    "сварил суп из тумана и лепестков. угостил скелета. он сказал «sematary approved»",
+    "мой трактор заглох посреди поля. сижу, смотрю на звёзды, ларплю молча. это тоже ларп",
+    "встретил Goneville на болоте. он дал мне тыкву и сказал: «береги ауру, малой»",
+    "переслушал всю дискографию маунда за ночь. утром из зеркала на меня смотрел уже не я, а ghoul ♡"]
+};
+const MOODS=["туманное","нежно-хоррорное","тракторное","дождливое","screaming but cute","болотное","кладбищенски-уютное"];
+const AUTHORS={mix:"oelip ✦ микс",sematary:"oelip as Sematary",hackle:"oelip as Hackle",goneville:"oelip as Goneville"};
+function setLarpMode(m,btn){
+  larpMode=m;
+  document.querySelectorAll('.larp-mode').forEach(b=>{ b.classList.remove('btn-primary'); b.classList.add('btn-white'); });
+  btn.classList.remove('btn-white'); btn.classList.add('btn-primary');
+  generateLarp(false); toast('вайб переключён: '+AUTHORS[m]);
+}
+function generateLarp(anim=true){
+  const pool = larpMode==='mix' ? [...LARPS.mix, ...LARPS.sematary.slice(0,2), ...LARPS.hackle.slice(0,2), ...LARPS.goneville.slice(0,2)] : LARPS[larpMode];
+  const text = pool[Math.floor(Math.random()*pool.length)];
+  const out=document.getElementById('larp-output');
+  if(anim && window.gsap){ gsap.fromTo(out,{opacity:0,y:14,rotate:-1},{opacity:1,y:0,rotate:0,duration:.5,ease:'back.out(1.6)'}); }
+  out.textContent='«'+text+'»';
+  document.getElementById('larp-mood').textContent='настроение: '+MOODS[Math.floor(Math.random()*MOODS.length)];
+  document.getElementById('larp-author').textContent='автор: '+AUTHORS[larpMode];
+  larpN++; document.getElementById('larp-count').textContent=larpN;
+  const h=document.getElementById('larp-history');
+  const chip=document.createElement('button');
+  chip.className='tag bg-white shadow-softer hover:scale-105 transition truncate max-w-[220px]';
+  chip.textContent='♡ '+(text.slice(0,28))+'...';
+  chip.title=text; chip.onclick=()=>{ document.getElementById('larp-output').textContent='«'+text+'»'; };
+  h.prepend(chip); if(h.children.length>6) h.lastChild.remove();
+}
+function copyLarp(){ navigator.clipboard.writeText(document.getElementById('larp-output').textContent).then(()=>toast('ларп скопирован — пости в телегу ♡')); }
+let liked=false;
+function likeLarp(btn){ const el=document.getElementById('larp-likes'); let v=parseInt(el.textContent); el.textContent = liked? v-1 : v+1; liked=!liked; btn.style.background = liked? '#FDE8E9':''; if(liked) toast('oelip почувствовал твой лайк ♡'); }
+
+/* ---------- QUIZ ---------- */
+const QUIZ=[
+  {q:"Твой идеальный вечер?", opts:[["Кричать тексты Sematary в поле","s"],["Сидеть под зонтом и слушать дождь","h"],["Гонять на тракторе по болоту","g"],["Постить ларп в телегу всю ночь","o"]]},
+  {q:"Что возьмёшь на кладбище?", opts:[["Бензопилу и цветы","s"],["Зонтик и стихи","h"],["Тыкву и дробовик с лепестками","g"],["Телефон — стримить ларп","o"]]},
+  {q:"Выбери напиток маунда:", opts:[["Monster из могильного холода","s"],["Тёплый чай под дождём","h"],["Болотный лимонад","g"],["Дождевая вода из лепестка","o"]]},
+  {q:"Твоя аура сейчас:", opts:[["SCREAMING 100%","s"],["тихо грущу 80%","h"],["YEEHAW 90%","g"],["ларплю 24/7 ∞","o"]]},
+  {q:"Что скажешь вороне?", opts:[["«Лети за мной, мы на маунд!»","s"],["«Не улетай, побудь...»","h"],["«Го наперегонки до болота!»","g"],["«Передай oelip, что я свой»","o"]]},
+];
+const RESULTS={
+  s:{e:"🪦",t:"Sematary",d:"Ты — кричащий демон маунда. Громкий, нежный внутри, любишь трактора и могилы в цветах. Оелип ларпит тебя чаще всего.",stats:[["scream","100%"],["soft","75%"],["aura","666"]]},
+  h:{e:"☂️",t:"Hackle",d:"Ты — грустный гуль с зонтиком. Самый поэтичный житель маунда. Дождь — твой лучший друг, а могилы — холсты для стихов.",stats:[["sad","95%"],["soft","100%"],["rain","∞"]]},
+  g:{e:"🌾",t:"Goneville",d:"Ты — король болота и хорошего настроения. Yeehaw-энергия, тыквы и смех, от которого вибрируют надгробия.",stats:[["yeehaw","100%"],["swamp","90%"],["fun","∞"]]},
+  o:{e:"♡",t:"oelip",d:"ВАУ. Ты — сам oelip. Собирательный ларп-бог маунда. Умеешь быть всеми сразу. Срочно пиши в t.me/oelip — ты дома.",stats:[["larp","∞"],["aura","∞"],["mound","100%"]]}
+};
+let qi=0, scores={s:0,h:0,g:0,o:0};
+function startQuiz(){
+  qi=0; scores={s:0,h:0,g:0,o:0};
+  document.getElementById('quiz-start').classList.add('hidden');
+  document.getElementById('quiz-result').classList.add('hidden');
+  document.getElementById('quiz-play').classList.remove('hidden');
+  renderQ();
+}
+function renderQ(){
+  const item=QUIZ[qi];
+  document.getElementById('quiz-step-label').textContent=`вопрос ${qi+1}/${QUIZ.length}`;
+  document.getElementById('quiz-progress').style.width=((qi+1)/QUIZ.length*100)+'%';
+  document.getElementById('quiz-q').textContent=item.q;
+  const box=document.getElementById('quiz-opts'); box.innerHTML='';
+  item.opts.forEach(([txt,key])=>{
+    const b=document.createElement('button');
+    b.className='quiz-opt text-left bg-[#FFF9F5] border-2 border-[#F3E6E2] rounded-2xl px-5 py-4 font-bold';
+    b.textContent=txt; b.onclick=()=>{ scores[key]++; qi++; qi<QUIZ.length? renderQ() : showQuizResult(); };
+    box.appendChild(b);
+  });
+  if(window.gsap) gsap.fromTo('#quiz-opts button',{opacity:0,x:-16},{opacity:1,x:0,stagger:.08,duration:.4,ease:'power2.out'});
+}
+function showQuizResult(){
+  document.getElementById('quiz-play').classList.add('hidden');
+  const r=document.getElementById('quiz-result'); r.classList.remove('hidden');
+  let best='s', mx=-1; for(const k in scores){ if(scores[k]>mx){mx=scores[k];best=k;} }
+  // tie-break toward oelip if balanced
+  const vals=Object.values(scores); if(new Set(vals).size<=2 && scores.o>=1) best='o';
+  const R=RESULTS[best];
+  document.getElementById('quiz-emoji').textContent=R.e;
+  document.getElementById('quiz-title').textContent=R.t;
+  document.getElementById('quiz-desc').textContent=R.d;
+  document.getElementById('quiz-stats').innerHTML=R.stats.map(([k,v])=>`<div class="bg-[#FFF9F5] rounded-2xl p-3"><div class="font-black text-lg">${v}</div><div class="text-[10px] font-extrabold tracking-widest uppercase text-muted">${k}</div></div>`).join('');
+  if(window.gsap) gsap.fromTo(r,{opacity:0,scale:.92},{opacity:1,scale:1,duration:.5,ease:'back.out(1.5)'});
+}
+
+/* ---------- CHAT ---------- */
+let chatStarted=false;
+const chatBox=()=>document.getElementById('chat-box');
+function addMsg(text, mine=false){
+  const d=document.createElement('div');
+  d.className='chat-bubble '+(mine?'chat-right':'chat-left');
+  d.textContent=text; chatBox().appendChild(d); chatBox().scrollTop=chatBox().scrollHeight;
+}
+function addTyping(){
+  const d=document.createElement('div'); d.id='typing'; d.className='chat-bubble chat-left';
+  d.innerHTML='<span class="typing"><span></span><span></span><span></span></span>';
+  chatBox().appendChild(d); chatBox().scrollTop=chatBox().scrollHeight;
+}
+function remTyping(){ document.getElementById('typing')?.remove(); }
+const SCRIPT=[
+  {t:"привет путник ♡ ты на связи с маундом", d:600},
+  {t:"я oelip. сейчас сижу на кладбище, тут туман и очень уютно", d:1400},
+  {t:"слушаю sematary — rainbow bridge. а ты что слушаешь?", d:1400},
+];
+function startChatScript(){
+  chatStarted=true; chatBox().innerHTML='';
+  let delay=400;
+  SCRIPT.forEach(m=>{
+    setTimeout(()=>{ addTyping(); setTimeout(()=>{ remTyping(); addMsg(m.t); }, 900); }, delay);
+    delay+=m.d+900;
+  });
+}
+function resetChat(){ startChatScript(); toast('диалог перезапущен ♡'); }
+function quickChat(t){ document.getElementById('chat-input').value=t; sendChat(); }
+function botReply(q){
+  q=q.toLowerCase();
+  if(q.includes('sematary')) return "SEMATARY ТОП!! haunted mound reapers на репите уже 6 часов. скримим нежно ♡";
+  if(q.includes('ларп')) return "ларп — это образ жизни. ты уже ларпишь, раз пишешь мне. аура +500 ♡";
+  if(q.includes('кладбищ')||q.includes('го на')) return "го!! беру цветы, зонтик Hackle и тыкву от Goneville. встречаемся у розовой могилы в 3:33";
+  if(q.includes('слушаешь')||q.includes('музык')) return "сейчас: sematary — neophyte, потом hackle — umbrella. классика маунда. включи плеер на сайте ♫";
+  if(q.includes('привет')||q.includes('здравствуй')) return "привеет ♡ добро пожаловать на маунд. как твоя аура сегодня?";
+  if(q.includes('choppa')||q.includes('трактор')) return "choppa сегодня выходная, зато трактор завёлся с первого раза. хороший знак!";
+  if(q.includes('hackle')) return "hackle — самый нежный. когда дождь — я всегда немного hackle. раскрой зонт ♡";
+  if(q.includes('goneville')||q.includes('болот')) return "YEEHAW!! goneville передаёт привет с болота и шлёт тебе тыкву";
+  if(q.includes('кто ты')||q.includes('oelip')) return "я oelip — ларпер haunted mound и sematary. живу в t.me/oelip, ночую на кладбище, дружу с воронами ♡";
+  if(q.includes('пока')||q.includes('спокойной')) return "спокойной ночи с маунда ☾ пусть тебе приснится туман и пастельные могилки ♡";
+  const fall=["понял-принял, записываю в ларп-дневник ♡","аура выросла от твоего сообщения +100","интересно... расскажи подробнее, я на маунде, мне слышно","♡♡♡ вороны одобряют","это достойно поста в t.me/oelip!"];
+  return fall[Math.floor(Math.random()*fall.length)];
+}
+function sendChat(){
+  const inp=document.getElementById('chat-input'); const v=inp.value.trim(); if(!v) return;
+  if(!chatStarted){ chatStarted=true; chatBox().innerHTML=''; }
+  addMsg(v,true); inp.value='';
+  document.getElementById('chat-status').textContent='печатает...';
+  setTimeout(()=>addTyping(),400);
+  setTimeout(()=>{ remTyping(); addMsg(botReply(v)); document.getElementById('chat-status').textContent='online • ларпит...'; },1600);
+}
+document.getElementById('chat-input')?.addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+
+/* ---------- FAQ ---------- */
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item'); const was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!was) item.classList.add('open');
+}
+
+/* ---------- GRAVEYARD BUILDER ---------- */
+let tombC1="#FFFFFF", tombC2="#FDE8E9", tombIcon="♡";
+const tombDefaults=[
+  {n:"SEMATARY", e:"scream forever", i:"☾", c1:"#FFFFFF", c2:"#EDE9FE"},
+  {n:"HACKLE", e:"rain is my friend", i:"✝", c1:"#FFFFFF", c2:"#E6F3ED"},
+  {n:"OELIP", e:"larp god ♡", i:"♡", c1:"#FFFFFF", c2:"#FDE8E9"},
+];
+function pickColor(el){
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active')); el.classList.add('active');
+  tombC1=el.dataset.c1; tombC2=el.dataset.c2; updatePreview();
+}
+function pickIcon(el){
+  document.querySelectorAll('.icon-pick').forEach(s=>s.classList.remove('active')); el.classList.add('active');
+  tombIcon=el.dataset.icon; updatePreview();
+}
+document.getElementById('tomb-name').addEventListener('input',updatePreview);
+document.getElementById('tomb-epitaph').addEventListener('input',updatePreview);
+function updatePreview(){
+  document.getElementById('tomb-prev-name').textContent=(document.getElementById('tomb-name').value||'???').toUpperCase();
+  document.getElementById('tomb-prev-epi').textContent=document.getElementById('tomb-epitaph').value||'...';
+  document.getElementById('tomb-prev-icon').textContent=tombIcon;
+  document.getElementById('tomb-preview').style.background=`linear-gradient(180deg,${tombC1},${tombC2})`;
+}
+function tombHTML(t){
+  return `<div class="tomb" style="background:linear-gradient(180deg,${t.c1},${t.c2}); padding:14px 8px;">
+    <div class="tomb-cross" style="font-size:9px;">† RIP †</div>
+    <div class="font-black text-[13px] mt-1 leading-tight">${t.n}</div>
+    <div class="font-hand text-[14px] text-ink/60 leading-tight">${t.e}</div>
+    <div class="mt-1 text-lg">${t.i}</div>
+  </div>`;
+}
+function renderTombs(){
+  const g=document.getElementById('tomb-grid');
+  g.innerHTML=tombDefaults.map(tombHTML).join('');
+  document.getElementById('tomb-total').textContent=tombDefaults.length+' могилок';
+}
+renderTombs();
+function addTomb(){
+  const n=(document.getElementById('tomb-name').value||'безымянный').toUpperCase().slice(0,14);
+  const e=(document.getElementById('tomb-epitaph').value||'ларп forever').slice(0,28);
+  tombDefaults.unshift({n,e,i:tombIcon,c1:tombC1,c2:tombC2});
+  renderTombs();
+  toast('могилка «'+n+'» поставлена на маунд ♡');
+  if(window.gsap) gsap.fromTo('#tomb-grid > div:first-child',{opacity:0,y:-18,scale:.9},{opacity:1,y:0,scale:1,duration:.5,ease:'back.out(1.6)'});
+}
+
+/* ---------- MUSIC PLAYER (generative Web Audio) ---------- */
+const TRACKS=[
+  {t:"Sematary — Haunted Mound Reapers", a:"larp mix • pastel horror", d:213, base:110},
+  {t:"Sematary — Neophyte", a:"screaming but cute", d:187, base:98},
+  {t:"Hackle — Umbrella (rain ver.)", a:"дождь + зонт + грусть", d:201, base:130.81},
+  {t:"Goneville — Swamp Choppa", a:"yeehaw energy", d:176, base:87.31},
+  {t:"oelip — Larp Forever (unreleased)", a:"t.me/oelip exclusive ♡", d:333, base:146.83},
+];
+let ti=0, playing=false, cur=0, timer=null;
+let AC=null, master=null, delayN=null, seqTimer=null, vizTimer=null;
+
+function renderPlaylist(){
+  const p=document.getElementById('playlist'); p.innerHTML='';
+  TRACKS.forEach((tr,i)=>{
+    const b=document.createElement('button');
+    b.className='w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-left transition '+(i===ti?'text-white shadow-softer':'bg-[#FFF9F5] hover:bg-blush');
+    if(i===ti) b.style.background='linear-gradient(135deg,#5B5650,#7A736C)';
+    b.innerHTML=`<span class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black shrink-0 ${i===ti?'bg-white/20':'bg-white shadow-softer'}">${i===ti&&playing?'♫':(i+1)}</span>
+      <span class="flex-1 min-w-0"><span class="block font-extrabold text-sm truncate">${tr.t}</span><span class="block text-xs opacity-60 font-bold">${tr.a}</span></span>
+      <span class="text-xs font-bold opacity-60">${Math.floor(tr.d/60)}:${String(tr.d%60).padStart(2,'0')}</span>`;
+    b.onclick=()=>{ ti=i; cur=0; updateTrackUI(); renderPlaylist(); if(!playing) togglePlay(); };
+    p.appendChild(b);
+  });
+}
+renderPlaylist();
+function fmt(s){ return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'); }
+function updateTrackUI(){
+  document.getElementById('track-title').textContent=TRACKS[ti].t;
+  document.getElementById('track-artist').textContent=TRACKS[ti].a;
+  document.getElementById('time-all').textContent=fmt(TRACKS[ti].d);
+  document.getElementById('time-cur').textContent=fmt(cur);
+  document.getElementById('track-bar').style.width=(cur/TRACKS[ti].d*100)+'%';
+}
+updateTrackUI();
+function nextTrack(){ ti=(ti+1)%TRACKS.length; cur=0; updateTrackUI(); renderPlaylist(); restartSeq(); }
+function prevTrack(){ ti=(ti-1+TRACKS.length)%TRACKS.length; cur=0; updateTrackUI(); renderPlaylist(); restartSeq(); }
+function seekTrack(e){
+  const r=e.currentTarget.getBoundingClientRect();
+  cur=Math.floor((e.clientX-r.left)/r.width*TRACKS[ti].d); updateTrackUI();
+}
+
+/* visualizer bars */
+const viz=document.getElementById('viz');
+for(let i=0;i<26;i++){ const s=document.createElement('span'); s.style.height='6px'; viz.appendChild(s); }
+function animateViz(){
+  const bars=viz.children;
+  for(let b of bars){ b.style.height = playing ? (6+Math.random()*36)+'px' : '6px'; }
+}
+
+/* generative haunted ambient */
+const SCALE=[1, 1.189, 1.335, 1.498, 1.782, 2, 2.378];
+function ensureAudio(){
+  if(AC) return;
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain(); master.gain.value=document.getElementById('vol').value/100*.5;
+  const comp=AC.createDynamicsCompressor(); master.connect(comp); comp.connect(AC.destination);
+  delayN=AC.createDelay(1); delayN.delayTime.value=.42;
+  const fb=AC.createGain(); fb.gain.value=.38;
+  const wet=AC.createGain(); wet.gain.value=.35;
+  delayN.connect(fb); fb.connect(delayN); delayN.connect(wet); wet.connect(master);
+}
+function bell(freq, time, dur=1.6, vol=.16){
+  const o=AC.createOscillator(), o2=AC.createOscillator(), g=AC.createGain();
+  o.type='sine'; o.frequency.value=freq; o2.type='triangle'; o2.frequency.value=freq*2.01;
+  const g2=AC.createGain(); g2.gain.value=.25; o2.connect(g2); g2.connect(g);
+  o.connect(g); g.connect(master); g.connect(delayN);
+  g.gain.setValueAtTime(0,time); g.gain.linearRampToValueAtTime(vol,time+.03);
+  g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+  o.start(time); o2.start(time); o.stop(time+dur+.1); o2.stop(time+dur+.1);
+}
+function bass(freq,time,dur=.5){
+  const o=AC.createOscillator(), g=AC.createGain(), f=AC.createBiquadFilter();
+  o.type='sawtooth'; o.frequency.value=freq/2;
+  f.type='lowpass'; f.frequency.setValueAtTime(400,time); f.frequency.exponentialRampToValueAtTime(90,time+dur);
+  g.gain.setValueAtTime(.12,time); g.gain.exponentialRampToValueAtTime(.001,time+dur);
+  o.connect(f); f.connect(g); g.connect(master); o.start(time); o.stop(time+dur+.05);
+}
+function playStep(){
+  if(!playing||!AC) return;
+  const t=AC.currentTime+.05, base=TRACKS[ti].base;
+  const n=SCALE[Math.floor(Math.random()*SCALE.length)];
+  bell(base*2*n, t, 1.8, .10+Math.random()*.08);
+  if(Math.random()<.5) bell(base*2*SCALE[Math.floor(Math.random()*SCALE.length)], t+.25, 1.4, .07);
+  if(Math.random()<.65) bass(base, t, .55);
+  if(Math.random()<.18){ // ghost whisper noise
+    const len=AC.sampleRate*.4, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len)*.5;
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=800+Math.random()*1200;
+    const g=AC.createGain(); g.gain.value=.05;
+    src.connect(f); f.connect(g); g.connect(master); g.connect(delayN); src.start(t);
+  }
+}
+function restartSeq(){ if(seqTimer) clearInterval(seqTimer); if(playing) seqTimer=setInterval(playStep, 640); }
+function togglePlay(){
+  ensureAudio(); AC.resume();
+  playing=!playing;
+  document.getElementById('play-icon').innerHTML = playing? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  document.getElementById('disc').style.animation = playing? 'spin 4s linear infinite' : 'none';
+  if(playing){
+    toast('♫ haunted radio играет — генеративный маунд-эмбиент');
+    restartSeq(); playStep();
+    timer=setInterval(()=>{ cur++; if(cur>=TRACKS[ti].d){ nextTrack(); return; } updateTrackUI(); },1000);
+    vizTimer=setInterval(animateViz,160);
+  }else{
+    clearInterval(timer); clearInterval(seqTimer); clearInterval(vizTimer); animateViz();
+  }
+  renderPlaylist();
+}
+document.getElementById('vol').addEventListener('input',e=>{ if(master) master.gain.value=e.target.value/100*.5; });
+
+/* init larp */
+generateLarp(false);
+</script>
 </body>
 </html>
